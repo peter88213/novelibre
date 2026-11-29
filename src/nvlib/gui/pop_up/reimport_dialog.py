@@ -119,13 +119,13 @@ class ReimportDialog(ModalDialog, SubController, NovxConversion):
         self._importButton.pack(padx=5, pady=5, side='left')
 
         # "Discard" button.
-        self._deleteButton = ttk.Button(
+        self._discardButton = ttk.Button(
             footer,
             text=_('Discard'),
-            command=self._delete_document,
+            command=self._discardDocument,
             state='disabled'
         )
-        self._deleteButton.pack(padx=5, pady=5, side='left')
+        self._discardButton.pack(padx=5, pady=5, side='left')
 
         # "Refresh view" button.
         self._refreshButton = ttk.Button(
@@ -163,16 +163,16 @@ class ReimportDialog(ModalDialog, SubController, NovxConversion):
 
         self._list_documents()
 
-    def _delete_document(self, event=None):
+    def _discardDocument(self, event=None):
         filePath = self._documentCollection.selection()[0]
         if filePath and self._ui.ask_yes_no(
-            message=_('Delete file?'),
+            message=_('Discard document?'),
             detail=norm_path(filePath),
             title=_('Discard'),
             parent=self
-            ):
+        ):
             try:
-                os.remove(filePath)
+                os.replace(filePath, f'{filePath}.bak')
                 self._documentCollection.delete(filePath)
             except Exception as ex:
                 self._ui.set_status(f'!{str(ex)}')
@@ -243,7 +243,7 @@ class ReimportDialog(ModalDialog, SubController, NovxConversion):
             else:
                 delButtonState = 'normal'
                 impButtonState = 'normal'
-        self._deleteButton.configure(state=delButtonState)
+        self._discardButton.configure(state=delButtonState)
         self._importButton.configure(state=impButtonState)
 
     def _open_help(self, event=None):

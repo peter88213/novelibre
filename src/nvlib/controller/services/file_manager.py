@@ -132,13 +132,17 @@ class FileManager(ServiceBase):
             )
         elif self._ui.ask_yes_no(
             message=_('Discard manuscript?'),
-            detail=self._mdl.novel.title
-            ):
-            os.replace(
-                manuscriptPath,
-                f'{fileName}{MANUSCRIPT_SUFFIX}.odt.bak'
-            )
-            self._ui.set_status(f"{_('Manuscript discarded')}.")
+            detail=self._mdl.novel.title,
+        ):
+            try:
+                os.replace(
+                    manuscriptPath,
+                    f'{fileName}{MANUSCRIPT_SUFFIX}.odt.bak'
+                )
+            except Exception as ex:
+                self._ui.set_status(f'!{str(ex)}')
+            else:
+                self._ui.set_status(f"{_('Manuscript discarded')}.")
 
     def export_document(self, suffix, **kwargs):
         """Export a document.
