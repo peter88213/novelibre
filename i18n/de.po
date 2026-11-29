@@ -3,9 +3,9 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: 5.68.4\n"
+"Project-Id-Version: 5.69.0\n"
 "POT-Creation-Date: 2025-11-14 18:55:34\n"
-"PO-Revision-Date: 2026-11-29 09:07:39\n"
+"PO-Revision-Date: 2026-11-29 15:35:50\n"
 "Last-Translator: Peter Triesberger\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
@@ -70,6 +70,9 @@ msgstr "Mehrere Abschnitte hinzufügen..."
 msgid "Add parent"
 msgstr "Elternelement hinzufügen"
 
+msgid "Add selected color"
+msgstr "Ausgewählte Farbe hinzufügen"
+
 msgid "Aka"
 msgstr "alias"
 
@@ -114,6 +117,9 @@ msgstr "Automatische Nummerierung"
 
 msgid "Back"
 msgstr "Zurück"
+
+msgid "Background"
+msgstr "Hintergrund"
 
 msgid "Backup directory"
 msgstr "Sicherungsverzeichnis"
@@ -325,6 +331,9 @@ msgstr "Ausgewählte einklappen"
 msgid "Color"
 msgstr "Farbe"
 
+msgid "Color chooser"
+msgstr "Farbwähler"
+
 msgid "Coloring mode"
 msgstr "Farbgebungsmodus"
 
@@ -384,6 +393,9 @@ msgstr "Querverweise (nur Export)"
 
 msgid "Ctrl"
 msgstr "Strg"
+
+msgid "Custom palette"
+msgstr "Eigene Palette"
 
 msgid "Cut"
 msgstr "Ausschneiden"
@@ -630,6 +642,9 @@ msgstr "Datei gespeichert"
 
 msgid "Final manuscript document (export only)"
 msgstr "Endgültiges Manuskriptdokument (nur Export)"
+
+msgid "Foreground"
+msgstr "Vordergrund"
 
 msgid "Forward"
 msgstr "Vor"
@@ -943,6 +958,9 @@ msgstr "Kein novelibre-Projekt zum Schreiben"
 msgid "No plot lines found"
 msgstr "Keine Plotlinien gefunden"
 
+msgid "No predefined palette"
+msgstr "Keine vordefinierte Palette"
+
 msgid "No project notes found"
 msgstr "Keine Projektnotizen gefunden"
 
@@ -1233,6 +1251,9 @@ msgstr "Schauplatz aus der Liste entfernen?"
 
 msgid "Remove plot line from the list?"
 msgstr "Plotlinie aus der Liste entfernen?"
+
+msgid "Remove selected color"
+msgstr "Ausgewählte Farbe entfernen"
 
 msgid "Remove this chapter, keep sections"
 msgstr "Dieses Kapitel entfernen, Abschnitte behalten"

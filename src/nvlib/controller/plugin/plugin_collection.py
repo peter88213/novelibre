@@ -59,7 +59,7 @@ class PluginCollection(dict, SubController):
         except ValueError:
             # Set defaults for testing.
             self.majorVersion = 5
-            self.minorVersion = 68
+            self.minorVersion = 69
             self.patchlevel = 0
 
     def uninstall_plugin(self, pluginName):

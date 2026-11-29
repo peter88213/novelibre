@@ -19,7 +19,7 @@ import tkinter as tk
 
 
 class ColorPaletteDialog(ModalDialog):
-    _HELP_PAGE = 'nv_color_palette'
+    _HELP_PAGE = 'color_palette.html'
 
     COLORS_PER_ROW = 12
     COLOR_FIELD_WIDTH = 2
