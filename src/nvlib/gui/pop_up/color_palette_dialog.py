@@ -12,8 +12,8 @@ from nvlib.gui.platform.platform_settings import KEYS
 from nvlib.gui.widgets.modal_dialog import ModalDialog
 from nvlib.gui.widgets.my_string_var import MyStringVar
 from nvlib.model.hex_color import HexColor
-from nvlib.nv_globals import prefs
 from nvlib.nv_globals import colorPalettes
+from nvlib.nv_globals import prefs
 from nvlib.nv_locale import _
 import tkinter as tk
 
