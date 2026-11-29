@@ -31,9 +31,15 @@ class NvColorChooser(ServiceBase, SubController):
         return self.color
 
     def ready_to_close(self):
-        try:
-            self.palette.destroy()
-        except:
-            pass
+        # This method is needed for Linux desktops
+        # where the wait_window() method doesn't
+        # block the main application's window close button.
+        if self.palette is None:
+            return True
+
+        if self.palette.system_chooser_is_active:
+            return False
+
+        self.palette.destroy()
         return True
 

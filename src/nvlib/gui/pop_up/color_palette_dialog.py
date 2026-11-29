@@ -39,13 +39,13 @@ class ColorPaletteDialog(ModalDialog):
             )
 
         def choose_color():
-            self._system_chooser_is_active = True
+            self.system_chooser_is_active = True
             color = colorchooser.askcolor(
                 parent=mainWindow,
                 title=title,
                 color=self._selectedColor,
             )[1]
-            self._system_chooser_is_active = False
+            self.system_chooser_is_active = False
             if color is not None:
                 set_color_selection(color)
 
@@ -88,7 +88,7 @@ class ColorPaletteDialog(ModalDialog):
                 colorEntryVar.set(self._selectedColor)
 
         def on_quit(event=None):
-            if self._system_chooser_is_active:
+            if self.system_chooser_is_active:
                 return 'break'
 
             self.destroy()
@@ -132,7 +132,7 @@ class ColorPaletteDialog(ModalDialog):
         self.title(title)
         self.protocol("WM_DELETE_WINDOW", on_quit)
 
-        self._system_chooser_is_active = False
+        self.system_chooser_is_active = False
         # semaphore (necessary for Linux)
 
         chooser.color = None
