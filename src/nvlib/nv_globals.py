@@ -14,6 +14,9 @@ prefs = {}
 launchers = {}
 # launchers for opening linked non-standard filetypes.
 # key: extension, value: path to application
+colorPalettes = {}
+# Color palette definitions.
+# key: palette name, value: list of hex color values.
 
 HOME_URL = _('https://peter88213.github.io/novelibre-en/')
 NEWS_URL = 'https://github.com/peter88213/novelibre/discussions/1?sort=new'

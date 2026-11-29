@@ -24,6 +24,7 @@ from nvlib.gui.widgets.tk_color_chooser import TkColorChooser
 from nvlib.nv_globals import prefs
 from nvlib.nv_locale import _
 import tkinter as tk
+from nvlib.gui.widgets.nv_color_chooser import NvColorChooser
 
 
 class MainView(Observer, MsgBoxes, SubController, MainMenu):
@@ -47,7 +48,7 @@ class MainView(Observer, MsgBoxes, SubController, MainMenu):
         self.colorFg = colorProbe.cget('fg')
         self.colorBg = colorProbe.cget('bg')
         del colorProbe
-        self.colorChooser = TkColorChooser()
+        self.colorChooser = NvColorChooser(self, self._ctrl)
 
         self._mdl.add_observer(self)
 

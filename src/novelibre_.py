@@ -26,7 +26,9 @@ from nvlib.controller.main_controller import MainController
 from nvlib.gui.default_colors import DEFAULT_COLORS
 from nvlib.nv_globals import INSTALL_DIR
 from nvlib.nv_globals import launchers
+from nvlib.nv_globals import colorPalettes
 from nvlib.nv_globals import prefs
+from nvlib.configuration.configuration_json import ConfigurationJson
 
 SETTINGS = dict(
     arcs_width=55,
@@ -43,6 +45,7 @@ SETTINGS = dict(
     last_open='',
     middle_frame_width=400,
     nt_width=20,
+    palette_index=1,
     points_width=300,
     prop_win_geometry='299x716+260+260',
     ps_width=50,
@@ -132,6 +135,14 @@ def main():
     launcherConfig.read()
     launchers.update(launcherConfig.settings)
 
+    #--- Color palettes.
+    colorPaletteConfig = ConfigurationJson(
+        settings={'custom_palette':[]},
+        filePath=f'{configDir}/color_palette.json',
+    )
+    colorPaletteConfig.read()
+    colorPalettes.update(colorPaletteConfig.settings)
+
     #--- Instantiate the app object.
     app = MainController('novelibre @release', tempDir)
     ui = app.get_view()
@@ -160,6 +171,10 @@ def main():
     #--- Save launchers.
     launcherConfig.settings = launchers
     launcherConfig.write()
+
+    #--- Save color palettes.
+    colorPaletteConfig.settings = colorPalettes
+    colorPaletteConfig.write()
 
     #--- Delete the temporary files.
     # Note: Do not remove the temp directory itself,
