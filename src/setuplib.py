@@ -282,12 +282,15 @@ def install(zipped):
     #--- Delete the old version, but retain configuration, if any.
     # Do not remove the locale folder, because it may contain plugin data.
     # Do not remove the icons folder, because it may contain plugin data.
+    # Remove obsolete plugins.
     filesToDelete = [
         f'{installDir}/{APP}',
         f'{installDir}/{START_UP_SCRIPT}',
         f'{installDir}/add_novelibre.reg',
         f'{installDir}/remove_novelibre.reg',
-        f'{installDir}/error.log'
+        f'{installDir}/error.log',
+        f'{installDir}/plugin/nv_clipboard.py',
+        f'{installDir}/plugin/nv_color_palette.py',
         ]
     for file in filesToDelete:
         try:
