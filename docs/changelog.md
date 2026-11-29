@@ -10,7 +10,7 @@ See the [GitHub "Features" project](https://github.com/users/peter88213/projects
 
 ---
 
-### Version 5.86.4
+### Version 5.68.4
 
 - Revised the document reimport according to the specification:
   The *Discard* command renames the selected document instead of deleting it.
