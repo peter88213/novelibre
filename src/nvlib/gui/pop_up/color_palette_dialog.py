@@ -39,13 +39,13 @@ class ColorPaletteDialog(ModalDialog):
             )
 
         def choose_color():
-            self.system_chooser_is_active = True
+            self._system_chooser_is_active = True
             color = colorchooser.askcolor(
                 parent=mainWindow,
                 title=title,
                 color=self._selectedColor,
             )[1]
-            self.system_chooser_is_active = False
+            self._system_chooser_is_active = False
             if color is not None:
                 set_color_selection(color)
 
@@ -87,12 +87,6 @@ class ColorPaletteDialog(ModalDialog):
             else:
                 colorEntryVar.set(self._selectedColor)
 
-        def on_quit(event=None):
-            if self.system_chooser_is_active:
-                return 'break'
-
-            self.destroy()
-
         def open_help_page(event=None):
             controller.open_help(
                 page=self._HELP_PAGE,
@@ -130,9 +124,9 @@ class ColorPaletteDialog(ModalDialog):
         super().__init__(ui, **kw)
 
         self.title(title)
-        self.protocol("WM_DELETE_WINDOW", on_quit)
+        self.protocol("WM_DELETE_WINDOW", self.on_close)
 
-        self.system_chooser_is_active = False
+        self._system_chooser_is_active = False
         # semaphore (necessary for Linux)
 
         chooser.color = None
@@ -296,15 +290,16 @@ class ColorPaletteDialog(ModalDialog):
         ).pack(padx=5, pady=5, side='right')
 
         # "Apply" button.
-        ttk.Button(
+        self._applyButton = ttk.Button(
             footer,
             text=_('Apply'),
             command=return_selected_color,
-        ).pack(padx=5, pady=5, side='right')
+        )
+        self._applyButton.pack(padx=5, pady=5, side='right')
 
         #--- Set key bindings.
         self.bind(KEYS.OPEN_HELP[0], open_help_page)
-        self.bind(KEYS.QUIT_PROGRAM[0], on_quit)
+        self.bind(KEYS.QUIT_PROGRAM[0], self.on_close)
 
         #--- Set data.
         draw_color_palette(
@@ -318,3 +313,9 @@ class ColorPaletteDialog(ModalDialog):
         set_color_selection(initialcolor)
         config_modify_custom_palette_button()
 
+    def on_close(self, event=None):
+        self._applyButton.config(state='disabled')
+        if self._system_chooser_is_active:
+            return 'break'
+
+        self.destroy()
