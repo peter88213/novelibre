@@ -13,8 +13,8 @@ See the [GitHub "Features" project](https://github.com/users/peter88213/projects
 ### Version 5.86.4
 
 - Revised the document reimport according to the specification:
-  The "Discard" command renames the selected document instead of deleting it.
-- The element manager handles exceptions being raised during manuscript discarding.
+  The *Discard* command renames the selected document instead of deleting it.
+- `FileManager.discard_manuscript()` handling exceptions being raised during file renaming.
 
 
 ### Version 5.68.3
