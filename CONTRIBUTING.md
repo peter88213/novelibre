@@ -42,10 +42,11 @@
   and implementing your solution in a new branch other than `main`. 
   Then create a pull request. 
   Pull requests—with the exception of translations—are only accepted 
-  if they are related to an issue to which you are assigned as a contributor.  
-  Code sent via email will be classified as spam and rejected.
+  if they are related to an issue to which you are assigned as a contributor. 
+   
+- Code sent via email will be classified as spam and rejected.
 
-- Offers of code in exchange for payment will be discarded as spam. 
+- Any offers of code or services in exchange for payment will be discarded as spam. 
  
 - Before you start coding, familiarize yourself with the design of *novelibre*, 
   particularly the implementation of the MVC pattern and the plugin API. 
@@ -59,8 +60,7 @@ I consider code to be creative work, and I have a strong preference for
 contributions designed by actual humans over the average and 
 mediocre output of agentic and generative AI.
 
-In general, so-called vibe coding does not meet my code quality requirements, 
-so this project is not suitable for such contributions in any case. 
+In general, so-called vibe coding does not meet my code quality requirements, so this project is not suitable for such contributions in any case. 
 The licensing implications around generated code are also unclear, 
 as AI models are trained on material without consent or concern for original licensing.
 
