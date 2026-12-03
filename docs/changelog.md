@@ -10,6 +10,11 @@ See the [GitHub "Features" project](https://github.com/users/peter88213/projects
 
 ---
 
+### Version 5.69.0
+
+- Integrated the color palette dialog (#97).
+
+
 ### Version 5.68.4
 
 - Revised the document reimport according to the specification:
