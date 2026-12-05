@@ -8,6 +8,7 @@ import os
 import sys
 
 from nvlib.controller.commands import Commands
+from nvlib.controller.event_bindings import EventBindings
 from nvlib.controller.plugin.plugin_collection import PluginCollection
 from nvlib.controller.services.clipboard_manager import ClipboardManager
 from nvlib.controller.services.data_importer import DataImporter
@@ -20,9 +21,6 @@ from nvlib.controller.services.nv_color_chooser import NvColorChooser
 from nvlib.controller.services.nv_online_help import NvOnlineHelp
 from nvlib.controller.sub_controller import SubController
 from nvlib.gui.main_view import MainView
-from nvlib.gui.platform.platform_settings import KEYS
-from nvlib.gui.platform.platform_settings import MOUSE
-from nvlib.gui.platform.platform_settings import PLATFORM
 from nvlib.model.nv_model import NvModel
 from nvlib.nv_globals import launchers
 from nvlib.nv_globals import prefs
@@ -31,7 +29,7 @@ from nvlib.nv_locale import _
 PLUGIN_PATH = f'{sys.path[0]}/plugin'
 
 
-class MainController(SubController, Commands):
+class MainController(SubController, Commands, EventBindings):
     """Controller for the novelibre application."""
 
     MAX_NR_OF_CLOSING_ATTEMPTS = 3
@@ -81,15 +79,15 @@ class MainController(SubController, Commands):
         self.helpService = NvOnlineHelp()
         self.colorChooser = NvColorChooser(self._mdl, self._ui, self)
 
+        #--- Event bindings.
+        self.bind_events()
+
         #--- Load the plugins.
         self.plugins = PluginCollection(self._mdl, self._ui, self)
         # Dict-like Container for registered plugin objects.
 
         self.plugins.load_plugins(PLUGIN_PATH)
         self.register_client(self.plugins)
-
-        #--- Event bindings.
-        self._bind_events()
 
         self.disable_menu()
         self._ui.tv.reset_view()
@@ -305,54 +303,3 @@ class MainController(SubController, Commands):
             self.wordCount = wordCount
         self._ui.update_status(statusText)
 
-    def _bind_events(self):
-
-        #--- Root bindings.
-        event_callbacks = {
-            KEYS.ADD_CHILD[0]: self.add_new_child,
-            KEYS.ADD_ELEMENT[0]: self.add_new_element,
-            KEYS.ADD_PARENT[0]: self.add_new_parent,
-            KEYS.CHAPTER_LEVEL[0]: self._ui.tv.show_chapter_level,
-            KEYS.DETACH_PROPERTIES[0]: self._ui.toggle_properties_window,
-            KEYS.FOLDER[0]: self.open_project_folder,
-            KEYS.LOCK_PROJECT[0]: self.lock,
-            KEYS.OPEN_HELP[0]: self.open_help,
-            KEYS.OPEN_PROJECT[0]: self.open_project,
-            KEYS.REFRESH_TREE[0]: self.refresh_tree,
-            KEYS.RELOAD_PROJECT[0]: self.reload_project,
-            KEYS.RESTORE_BACKUP[0]: self.restore_backup,
-            KEYS.RESTORE_STATUS[0]: self._ui.restore_status,
-            KEYS.SAVE_AS[0]: self.save_as,
-            KEYS.SAVE_PROJECT[0]: self.save_project,
-            KEYS.TOGGLE_PROPERTIES[0]: self._ui.toggle_properties_view,
-            KEYS.TOGGLE_VIEWER[0]: self._ui.toggle_contents_view,
-            KEYS.UNLOCK_PROJECT[0]: self.unlock,
-            KEYS.QUIT_PROGRAM[0]: self.on_quit,
-        }
-        if PLATFORM == 'win':
-            event_callbacks.update({
-                MOUSE.BACK_CLICK: self._ui.tv.go_back,
-                MOUSE.FORWARD_CLICK: self._ui.tv.go_forward,
-            })
-        for sequence, callback in event_callbacks.items():
-            self._ui.root.bind(sequence, callback)
-
-        #--- Tree view bindings.
-        event_callbacks = {
-            '<<TreeviewClose>>': self._ui.tv.on_close_branch,
-            '<<TreeviewOpen>>': self._ui.tv.on_open_branch,
-            '<<TreeviewSelect>>': self._ui.tv.on_select_node,
-            KEYS.BACK[0]: self._ui.tv.go_back,
-            KEYS.COPY[0]: self.copy_element,
-            KEYS.CUT[0]: self.cut_element,
-            KEYS.DELETE[0]: self.delete_elements,
-            KEYS.FORWARD[0]: self._ui.tv.go_forward,
-            KEYS.NEXT[0]: self._ui.tv.load_next,
-            KEYS.PASTE[0]: self.paste_element,
-            KEYS.PREVIOUS[0]: self._ui.tv.load_prev,
-            KEYS.UNDO[0]: self.revert_move,
-            MOUSE.MOVE_NODE: self.move_node,
-            MOUSE.RIGHT_CLICK: self._ui.contextMenu.open,
-        }
-        for sequence, callback in event_callbacks.items():
-            self._ui.tv.tree.bind(sequence, callback)
