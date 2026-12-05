@@ -61,17 +61,17 @@ from nvlib.nv_globals import REPO_URL
 class Commands:
     """Methods for callback functions."""
 
-    def add_multiple_new_chapters(self):
+    def add_multiple_new_chapters(self, event=None):
         """Ask how many chapters are to be added, then call the controller."""
         if not self.check_lock():
             return self.elementManager.add_multiple_new_chapters()
 
-    def add_multiple_new_sections(self):
+    def add_multiple_new_sections(self, event=None):
         """Ask how many sections are to be added, then call the controller."""
         if not self.check_lock():
             return self.elementManager.add_multiple_new_sections()
 
-    def add_new_chapter(self, **kwargs):
+    def add_new_chapter(self, event=None, **kwargs):
         """Create a chapter instance and add it to the novel.
              
         Optional keyword arguments:
@@ -85,7 +85,7 @@ class Commands:
         if not self.check_lock():
             return self.elementManager.add_new_chapter(**kwargs)
 
-    def add_new_character(self, **kwargs):
+    def add_new_character(self, event=None, **kwargs):
         """Create a character instance and add it to the novel.
         
         Optional keyword arguments:
@@ -115,7 +115,7 @@ class Commands:
         if not self.check_lock():
             return self.elementManager.add_new_element()
 
-    def add_new_item(self, **kwargs):
+    def add_new_item(self, event=None, **kwargs):
         """Create an item instance and add it to the novel.
         
         Optional keyword arguments:
@@ -127,7 +127,7 @@ class Commands:
         if not self.check_lock():
             return self.elementManager.add_new_item(**kwargs)
 
-    def add_new_location(self, **kwargs):
+    def add_new_location(self, event=None, **kwargs):
         """Create a location instance and add it to the novel.
         
         Optional keyword arguments:
@@ -147,7 +147,7 @@ class Commands:
         if not self.check_lock():
             return self.elementManager.add_new_parent()
 
-    def add_new_part(self, **kwargs):
+    def add_new_part(self, event=None, **kwargs):
         """Create a part instance and add it to the novel.
         
         Optional keyword arguments:
@@ -161,7 +161,7 @@ class Commands:
         if not self.check_lock():
             return self.elementManager.add_new_part(**kwargs)
 
-    def add_new_plot_line(self, **kwargs):
+    def add_new_plot_line(self, event=None, **kwargs):
         """Create a plot line instance and add it to the novel.
         
         Optional keyword arguments:
@@ -173,7 +173,7 @@ class Commands:
         if not self.check_lock():
             return self.elementManager.add_new_plot_line(**kwargs)
 
-    def add_new_plot_point(self, **kwargs):
+    def add_new_plot_point(self, event=None, **kwargs):
         """Create a plot point instance and add it to the novel.
         
         Optional keyword arguments:
@@ -185,7 +185,7 @@ class Commands:
         if not self.check_lock():
             return self.elementManager.add_new_plot_point(**kwargs)
 
-    def add_new_project_note(self, **kwargs):
+    def add_new_project_note(self, event=None, **kwargs):
         """Create a Project note instance and add it to the novel.
         
         Optional keyword arguments:
@@ -197,7 +197,7 @@ class Commands:
         if not self.check_lock():
             return self.elementManager.add_new_project_note(**kwargs)
 
-    def add_new_section(self, **kwargs):
+    def add_new_section(self, event=None, **kwargs):
         """Create a section instance and add it to the novel.
         
         Optional keyword arguments:
@@ -218,7 +218,7 @@ class Commands:
         if not self.check_lock():
             return self.elementManager.add_new_section(**kwargs)
 
-    def add_new_stage(self, **kwargs):
+    def add_new_stage(self, event=None, **kwargs):
         """Create a stage instance and add it to the novel.
         
         Optional keyword arguments:
@@ -232,7 +232,7 @@ class Commands:
         if not self.check_lock():
             return self.elementManager.add_new_stage(**kwargs)
 
-    def clone_section(self, scId=None):
+    def clone_section(self, event=None, scId=None):
         """Create a duplicate of the section scId and add it to the novel.
         
         - Place the cloned section after the original. 
@@ -277,7 +277,7 @@ class Commands:
             self.elementManager.delete_elements(elements)
         return 'break'
 
-    def discard_manuscript(self):
+    def discard_manuscript(self, event=None):
         """Rename the current editable manuscript. 
         
         This might be useful to avoid confusion in certain cases.
