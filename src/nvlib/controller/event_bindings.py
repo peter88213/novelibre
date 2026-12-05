@@ -32,6 +32,7 @@ class EventBindings:
             KEYS.SAVE_PROJECT[0]: self.save_project,
             KEYS.TOGGLE_PROPERTIES[0]: self._ui.toggle_properties_view,
             KEYS.TOGGLE_VIEWER[0]: self._ui.toggle_contents_view,
+            KEYS.UNDO[0]: self.cmdHistory.undo,
             KEYS.UNLOCK_PROJECT[0]: self.unlock,
             KEYS.QUIT_PROGRAM[0]: self.on_quit,
         }
@@ -56,7 +57,7 @@ class EventBindings:
             KEYS.NEXT[0]: self._ui.tv.load_next,
             KEYS.PASTE[0]: self.paste_element,
             KEYS.PREVIOUS[0]: self._ui.tv.load_prev,
-            KEYS.UNDO[0]: self.revert_move,
+            # KEYS.UNDO[0]: self.revert_move,
             MOUSE.MOVE_NODE: self.move_node,
             MOUSE.RIGHT_CLICK: self._ui.contextMenu.open,
         }

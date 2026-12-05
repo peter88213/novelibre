@@ -7,6 +7,7 @@ License: GNU GPLv3 (https://www.gnu.org/licenses/gpl-3.0.en.html)
 import os
 import webbrowser
 
+from nvlib.controller.command.cmd_add_new_elements import CmdAddNewElements
 from nvlib.gui.pop_up.backup_options_dialog import BackupOptionsDialog
 from nvlib.gui.pop_up.export_options_dialog import ExportOptionsDialog
 from nvlib.gui.pop_up.plugin_manager_dialog import PluginManagerDialog
@@ -61,17 +62,25 @@ from nvlib.nv_globals import REPO_URL
 class Commands:
     """Methods for callback functions."""
 
-    def add_multiple_new_chapters(self, event=None):
+    def add_multiple_new_chapters(self):
         """Ask how many chapters are to be added, then call the controller."""
         if not self.check_lock():
-            return self.elementManager.add_multiple_new_chapters()
+            newIds = self.elementManager.add_multiple_new_chapters()
+            self.cmdHistory.execute(
+                CmdAddNewElements(self.elementManager, newIds)
+            )
+            return newIds
 
-    def add_multiple_new_sections(self, event=None):
+    def add_multiple_new_sections(self):
         """Ask how many sections are to be added, then call the controller."""
         if not self.check_lock():
-            return self.elementManager.add_multiple_new_sections()
+            newIds = self.elementManager.add_multiple_new_sections()
+            self.cmdHistory.execute(
+                CmdAddNewElements(self.elementManager, newIds)
+            )
+            return newIds
 
-    def add_new_chapter(self, event=None, **kwargs):
+    def add_new_chapter(self, **kwargs):
         """Create a chapter instance and add it to the novel.
              
         Optional keyword arguments:
@@ -83,9 +92,13 @@ class Commands:
         Return the chapter ID, if successful.
         """
         if not self.check_lock():
-            return self.elementManager.add_new_chapter(**kwargs)
+            newId = self.elementManager.add_new_chapter(**kwargs)
+            self.cmdHistory.execute(
+                CmdAddNewElements(self.elementManager, [newId])
+            )
+            return newId
 
-    def add_new_character(self, event=None, **kwargs):
+    def add_new_character(self, **kwargs):
         """Create a character instance and add it to the novel.
         
         Optional keyword arguments:
@@ -97,7 +110,11 @@ class Commands:
         Return the element's ID, if successful.
         """
         if not self.check_lock():
-            return self.elementManager.add_new_character(**kwargs)
+            newId = self.elementManager.add_new_character(**kwargs)
+            self.cmdHistory.execute(
+                CmdAddNewElements(self.elementManager, [newId])
+            )
+            return newId
 
     def add_new_child(self, event=None):
         """Add a child element to an element.
@@ -105,7 +122,11 @@ class Commands:
         What kind of element is added, depends on the selection's prefix.
         """
         if not self.check_lock():
-            return self.elementManager.add_new_child()
+            newId = self.elementManager.add_new_child()
+            self.cmdHistory.execute(
+                CmdAddNewElements(self.elementManager, [newId])
+            )
+            return newId
 
     def add_new_element(self, event=None):
         """Create an element instance and add it to the novel.
@@ -113,9 +134,13 @@ class Commands:
         What kind of element is added, depends on the selection's prefix.
         """
         if not self.check_lock():
-            return self.elementManager.add_new_element()
+            newId = self.elementManager.add_new_element()
+            self.cmdHistory.execute(
+                CmdAddNewElements(self.elementManager, [newId])
+            )
+            return newId
 
-    def add_new_item(self, event=None, **kwargs):
+    def add_new_item(self, **kwargs):
         """Create an item instance and add it to the novel.
         
         Optional keyword arguments:
@@ -125,9 +150,13 @@ class Commands:
         Return the element's ID, if successful.
         """
         if not self.check_lock():
-            return self.elementManager.add_new_item(**kwargs)
+            newId = self.elementManager.add_new_item(**kwargs)
+            self.cmdHistory.execute(
+                CmdAddNewElements(self.elementManager, [newId])
+            )
+            return newId
 
-    def add_new_location(self, event=None, **kwargs):
+    def add_new_location(self, **kwargs):
         """Create a location instance and add it to the novel.
         
         Optional keyword arguments:
@@ -137,7 +166,11 @@ class Commands:
         Return the element's ID, if successful.
         """
         if not self.check_lock():
-            return self.elementManager.add_new_location(**kwargs)
+            newId = self.elementManager.add_new_location(**kwargs)
+            self.cmdHistory.execute(
+                CmdAddNewElements(self.elementManager, [newId])
+            )
+            return newId
 
     def add_new_parent(self, event=None):
         """Add a parent element to an element.
@@ -145,9 +178,13 @@ class Commands:
         What kind of element is added, depends on the selection's prefix.
         """
         if not self.check_lock():
-            return self.elementManager.add_new_parent()
+            newId = self.elementManager.add_new_parent()
+            self.cmdHistory.execute(
+                CmdAddNewElements(self.elementManager, [newId])
+            )
+            return newId
 
-    def add_new_part(self, event=None, **kwargs):
+    def add_new_part(self, **kwargs):
         """Create a part instance and add it to the novel.
         
         Optional keyword arguments:
@@ -159,9 +196,13 @@ class Commands:
         Return the chapter ID, if successful.
         """
         if not self.check_lock():
-            return self.elementManager.add_new_part(**kwargs)
+            newId = self.elementManager.add_new_part(**kwargs)
+            self.cmdHistory.execute(
+                CmdAddNewElements(self.elementManager, [newId])
+            )
+            return newId
 
-    def add_new_plot_line(self, event=None, **kwargs):
+    def add_new_plot_line(self, **kwargs):
         """Create a plot line instance and add it to the novel.
         
         Optional keyword arguments:
@@ -171,9 +212,13 @@ class Commands:
         Return the plot line ID, if successful.
         """
         if not self.check_lock():
-            return self.elementManager.add_new_plot_line(**kwargs)
+            newId = self.elementManager.add_new_plot_line(**kwargs)
+            self.cmdHistory.execute(
+                CmdAddNewElements(self.elementManager, [newId])
+            )
+            return newId
 
-    def add_new_plot_point(self, event=None, **kwargs):
+    def add_new_plot_point(self, **kwargs):
         """Create a plot point instance and add it to the novel.
         
         Optional keyword arguments:
@@ -183,9 +228,13 @@ class Commands:
         Return the plot point ID, if successful.
         """
         if not self.check_lock():
-            return self.elementManager.add_new_plot_point(**kwargs)
+            newId = self.elementManager.add_new_plot_point(**kwargs)
+            self.cmdHistory.execute(
+                CmdAddNewElements(self.elementManager, [newId])
+            )
+            return newId
 
-    def add_new_project_note(self, event=None, **kwargs):
+    def add_new_project_note(self, **kwargs):
         """Create a Project note instance and add it to the novel.
         
         Optional keyword arguments:
@@ -195,9 +244,13 @@ class Commands:
         Return the element's ID, if successful.
         """
         if not self.check_lock():
-            return self.elementManager.add_new_project_note(**kwargs)
+            newId = self.elementManager.add_new_project_note(**kwargs)
+            self.cmdHistory.execute(
+                CmdAddNewElements(self.elementManager, [newId])
+            )
+            return newId
 
-    def add_new_section(self, event=None, **kwargs):
+    def add_new_section(self, **kwargs):
         """Create a section instance and add it to the novel.
         
         Optional keyword arguments:
@@ -216,9 +269,13 @@ class Commands:
         Return the section ID, if successful.
         """
         if not self.check_lock():
-            return self.elementManager.add_new_section(**kwargs)
+            newId = self.elementManager.add_new_section(**kwargs)
+            self.cmdHistory.execute(
+                CmdAddNewElements(self.elementManager, [newId])
+            )
+            return newId
 
-    def add_new_stage(self, event=None, **kwargs):
+    def add_new_stage(self, **kwargs):
         """Create a stage instance and add it to the novel.
         
         Optional keyword arguments:
@@ -230,9 +287,13 @@ class Commands:
         Return the section ID, if successful.
         """
         if not self.check_lock():
-            return self.elementManager.add_new_stage(**kwargs)
+            newId = self.elementManager.add_new_stage(**kwargs)
+            self.cmdHistory.execute(
+                CmdAddNewElements(self.elementManager, [newId])
+            )
+            return newId
 
-    def clone_section(self, event=None, scId=None):
+    def clone_section(self, scId=None):
         """Create a duplicate of the section scId and add it to the novel.
         
         - Place the cloned section after the original. 
@@ -241,7 +302,11 @@ class Commands:
         Return the section ID, if successful.
         """
         if not self.check_lock():
-            return self.elementManager.clone_section(scId)
+            newId = self.elementManager.clone_section(scId)
+            self.cmdHistory.execute(
+                CmdAddNewElements(self.elementManager, [newId])
+            )
+            return newId
 
     def close_project(self, event=None, doNotSave=False):
         """Close the current project.
@@ -277,7 +342,7 @@ class Commands:
             self.elementManager.delete_elements(elements)
         return 'break'
 
-    def discard_manuscript(self, event=None):
+    def discard_manuscript(self):
         """Rename the current editable manuscript. 
         
         This might be useful to avoid confusion in certain cases.
