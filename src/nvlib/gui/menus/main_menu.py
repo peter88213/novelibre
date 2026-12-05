@@ -28,7 +28,7 @@ class MainMenu:
             label=label,
             image=self.icons.addIcon,
             compound='left',
-            command=self._ctrl.add_new_element,
+            command=self._event('<<add_new_element>>'),
         )
         menu.disableOnLock.append(label)
 
@@ -38,7 +38,7 @@ class MainMenu:
             label=label,
             image=self.icons.addIcon,
             compound='left',
-            command=self._ctrl.add_new_section,
+            command=self._event('<<add_new_section>>'),
         )
         menu.disableOnLock.append(label)
 
@@ -49,7 +49,7 @@ class MainMenu:
             accelerator=KEYS.CUT[1],
             image=self.icons.cutIcon,
             compound='left',
-            command=self._ctrl.cut_element,
+            command=self._event('<<cut_element>>'),
         )
         menu.disableOnLock.append(label)
 
@@ -59,7 +59,7 @@ class MainMenu:
             accelerator=KEYS.COPY[1],
             image=self.icons.copyIcon,
             compound='left',
-            command=self._ctrl.copy_element,
+            command=self._event('<<copy_element>>'),
         )
         label = _('Paste')
         menu.add_command(
@@ -67,7 +67,7 @@ class MainMenu:
             accelerator=KEYS.PASTE[1],
             image=self.icons.pasteIcon,
             compound='left',
-            command=self._ctrl.paste_element,
+            command=self._event('<<paste_element>>'),
         )
         menu.disableOnLock.append(label)
 
@@ -75,7 +75,7 @@ class MainMenu:
         label = _('Clone')
         menu.add_command(
             label=label,
-            command=self._ctrl.clone_section,
+            command=self._event('<<clone_section>>'),
         )
         menu.disableOnLock.append(label)
 
@@ -106,7 +106,7 @@ class MainMenu:
             accelerator=KEYS.DELETE[1],
             image=self.icons.removeIcon,
             compound='left',
-            command=self._ctrl.delete_elements,
+            command=self._event('<<delete_elements>>'),
         )
         menu.disableOnLock.append(label)
 
@@ -126,7 +126,7 @@ class MainMenu:
             label=label,
             image=self.icons.addIcon,
             compound='left',
-            command=self._ctrl.add_new_chapter
+            command=self._event('<<add_new_chapter>>'),
         )
         menu.disableOnLock.append(label)
 
@@ -135,7 +135,7 @@ class MainMenu:
             label=label,
             image=self.icons.addIcon,
             compound='left',
-            command=self._ctrl.add_new_part,
+            command=self._event('<<add_new_part>>'),
         )
         menu.disableOnLock.append(label)
 
@@ -154,7 +154,7 @@ class MainMenu:
             label=label,
             image=self.icons.stageIcon,
             compound='left',
-            command=self._ctrl.add_new_stage,
+            command=self._event('<<add_new_stage>>'),
         )
         menu.disableOnLock.append(label)
 
@@ -194,7 +194,7 @@ class MainMenu:
             label=label,
             image=self.icons.povIcon,
             compound='left',
-            command=self._ctrl.set_viewpoint,
+            command=self._event('<<set_viewpoint>>'),
         )
         menu.disableOnLock.append(label)
 
@@ -235,13 +235,13 @@ class MainMenu:
         label = _('Normal')
         self.selectTypeMenu.add_command(
             label=label,
-            command=self._ctrl.set_type_normal,
+            command=self._event('<<set_type_normal>>'),
         )
 
         label = _('Unused')
         self.selectTypeMenu.add_command(
             label=label,
-            command=self._ctrl.set_type_unused,
+            command=self._event('<<set_type_unused>>'),
         )
 
         self.selectLevelMenu = NvMenu()
@@ -249,13 +249,13 @@ class MainMenu:
         label = _('1st Level')
         self.selectLevelMenu.add_command(
             label=label,
-            command=self._ctrl.set_level_1,
+            command=self._event('<<set_level_1>>'),
         )
 
         label = _('2nd Level')
         self.selectLevelMenu.add_command(
             label=label,
-            command=self._ctrl.set_level_2,
+            command=self._event('<<set_level_2>>'),
         )
 
         self.selectSectionStatusMenu = NvMenu()
@@ -263,31 +263,31 @@ class MainMenu:
         label = STATUS[1]
         self.selectSectionStatusMenu.add_command(
             label=label,
-            command=self._ctrl.set_scn_status_outline,
+            command=self._event('<<set_scn_status_outline>>'),
         )
 
         label = STATUS[2]
         self.selectSectionStatusMenu.add_command(
             label=label,
-            command=self._ctrl.set_scn_status_draft,
+            command=self._event('<<set_scn_status_draft>>'),
         )
 
         label = STATUS[3]
         self.selectSectionStatusMenu.add_command(
             label=label,
-            command=self._ctrl.set_scn_status_1st_edit,
+            command=self._event('<<set_scn_status_1st_edit>>'),
         )
 
         label = STATUS[4]
         self.selectSectionStatusMenu.add_command(
             label=label,
-            command=self._ctrl.set_scn_status_2nd_edit,
+            command=self._event('<<set_scn_status_2nd_edit>>'),
         )
 
         label = STATUS[5]
         self.selectSectionStatusMenu.add_command(
             label=label,
-            command=self._ctrl.set_scn_status_done,
+            command=self._event('<<set_scn_status_done>>'),
         )
 
         self.selectCharacterStatusMenu = NvMenu()
@@ -295,13 +295,13 @@ class MainMenu:
         label = _('Major Character')
         self.selectCharacterStatusMenu.add_command(
             label=label,
-            command=self._ctrl.set_chr_status_major,
+            command=self._event('<<set_chr_status_major>>'),
         )
 
         label = _('Minor Character')
         self.selectCharacterStatusMenu.add_command(
             label=label,
-            command=self._ctrl.set_chr_status_minor,
+            command=self._event('<<set_chr_status_minor>>'),
         )
 
         #--- Main submenus.
@@ -312,13 +312,13 @@ class MainMenu:
         label = _('Empty project')
         self.newMenu.add_command(
             label=label,
-            command=self._ctrl.create_project,
+            command=self._event('<<create_project>>'),
         )
 
         label = _('Create from ODT...')
         self.newMenu.add_command(
             label=label,
-            command=self._ctrl.import_odf,
+            command=self._event('<<import_odf>>'),
         )
 
         # "File"
@@ -338,7 +338,7 @@ class MainMenu:
             accelerator=KEYS.OPEN_PROJECT[1],
             image=self.icons.openProjectIcon,
             compound='left',
-            command=self._ctrl.open_project,
+            command=self._event('<<open_project>>'),
         )
 
         label = _('Reload')
@@ -347,7 +347,7 @@ class MainMenu:
             accelerator=KEYS.RELOAD_PROJECT[1],
             image=self.icons.reloadIcon,
             compound='left',
-            command=self._ctrl.reload_project,
+            command=self._event('<<reload_project>>'),
         )
         self.fileMenu.disableOnClose.append(label)
         self.fileMenu.disableOnLock.append(label)
@@ -356,7 +356,7 @@ class MainMenu:
         self.fileMenu.add_command(
             label=label,
             accelerator=KEYS.RESTORE_BACKUP[1],
-            command=self._ctrl.restore_backup,
+            command=self._event('<<restore_backup>>'),
         )
         self.fileMenu.disableOnClose.append(label)
         self.fileMenu.disableOnLock.append(label)
@@ -367,7 +367,7 @@ class MainMenu:
         self.fileMenu.add_command(
             label=label,
             accelerator=KEYS.REFRESH_TREE[1],
-            command=self._ctrl.refresh_tree,
+            command=self._event('<<refresh_tree>>'),
         )
         self.fileMenu.disableOnClose.append(label)
         self.fileMenu.disableOnLock.append(label)
@@ -378,7 +378,7 @@ class MainMenu:
             accelerator=KEYS.LOCK_PROJECT[1],
             image=self.icons.lockIcon,
             compound='left',
-            command=self._ctrl.lock,
+            command=self._event('<<lock>>'),
         )
         self.fileMenu.disableOnClose.append(label)
 
@@ -388,7 +388,7 @@ class MainMenu:
             accelerator=KEYS.UNLOCK_PROJECT[1],
             image=self.icons.unlockIcon,
             compound='left',
-            command=self._ctrl.unlock,
+            command=self._event('<<unlock>>'),
         )
         self.fileMenu.disableOnClose.append(label)
 
@@ -400,14 +400,14 @@ class MainMenu:
             accelerator=KEYS.FOLDER[1],
             image=self.icons.folderIcon,
             compound='left',
-            command=self._ctrl.open_project_folder,
+            command=self._event('<<open_project_folder>>'),
         )
         self.fileMenu.disableOnClose.append(label)
 
         label = _('Copy style sheet')
         self.fileMenu.add_command(
             label=label,
-            command=self._ctrl.copy_css,
+            command=self._event('<<copy_css>>'),
         )
         self.fileMenu.disableOnClose.append(label)
 
@@ -416,7 +416,7 @@ class MainMenu:
             label=label,
             image=self.icons.discardManuscriptIcon,
             compound='left',
-             command=self._ctrl.discard_manuscript,
+             command=self._event('<<discard_manuscript>>'),
         )
         self.fileMenu.disableOnClose.append(label)
         self.fileMenu.disableOnLock.append(label)
@@ -429,7 +429,7 @@ class MainMenu:
             accelerator=KEYS.SAVE_PROJECT[1],
             image=self.icons.saveIcon,
             compound='left',
-            command=self._ctrl.save_project,
+            command=self._event('<<save_project>>'),
         )
         self.fileMenu.disableOnClose.append(label)
         self.fileMenu.disableOnLock.append(label)
@@ -440,7 +440,7 @@ class MainMenu:
             accelerator=KEYS.SAVE_AS[1],
             image=self.icons.saveAsIcon,
             compound='left',
-            command=self._ctrl.save_as,
+            command=self._event('<<save_as>>'),
         )
         self.fileMenu.disableOnClose.append(label)
 
@@ -449,7 +449,7 @@ class MainMenu:
             label=label,
             image=self.icons.closeIcon,
             compound='left',
-            command=self._ctrl.close_project,
+            command=self._event('<<close_project>>'),
         )
         self.fileMenu.disableOnClose.append(label)
 
@@ -462,7 +462,7 @@ class MainMenu:
             accelerator=KEYS.QUIT_PROGRAM[1],
             image=self.icons.exitIcon,
             compound='left',
-            command=self._ctrl.on_quit,
+            command=self._event('<<on_quit>>'),
         )
 
         self._ctrl.register_client(self.fileMenu)
@@ -595,7 +595,7 @@ class MainMenu:
             label=label,
             image=self.icons.settingsIcon,
             compound='left',
-            command=self._ctrl.open_view_options,
+            command=self._event('<<open_view_options>>'),
         )
 
         self._ctrl.register_client(self.viewMenu)
@@ -610,7 +610,7 @@ class MainMenu:
             label=label,
             image=self.icons.addMultipleIcon,
             compound='left',
-            command=self._ctrl.add_multiple_new_chapters,
+            command=self._event('<<add_multiple_new_chapters>>'),
         )
         self.chapterMenu.disableOnLock.append(label)
 
@@ -625,7 +625,7 @@ class MainMenu:
         label = _('Move selected chapters to new project')
         self.chapterMenu.add_command(
             label=label,
-            command=self._ctrl.split_file,
+            command=self._event('<<split_file>>'),
         )
         self.chapterMenu.disableOnLock.append(label)
 
@@ -634,28 +634,28 @@ class MainMenu:
         label = _('Export chapter descriptions for editing')
         self.chapterMenu.add_command(
             label=label,
-            command=self._ctrl.export_chapter_desc,
+            command=self._event('<<export_chapter_desc>>'),
         )
         self.chapterMenu.disableOnLock.append(label)
 
         label = _('Export part descriptions for editing')
         self.chapterMenu.add_command(
             label=label,
-            command=self._ctrl.export_part_desc,
+            command=self._event('<<export_part_desc>>'),
         )
         self.chapterMenu.disableOnLock.append(label)
 
         label = _('Export chapter table')
         self.chapterMenu.add_command(
             label=label,
-            command=self._ctrl.export_chapter_table,
+            command=self._event('<<export_chapter_table>>'),
         )
         self.chapterMenu.disableOnLock.append(label)
 
         label = _('Export part table')
         self.chapterMenu.add_command(
             label=label,
-            command=self._ctrl.export_part_table,
+            command=self._event('<<export_part_table>>'),
         )
         self.chapterMenu.disableOnLock.append(label)
 
@@ -664,7 +664,7 @@ class MainMenu:
         label = _('Show chapter board in browser')
         self.chapterMenu.add_command(
             label=label,
-            command=self._ctrl.show_chapter_board,
+            command=self._event('<<show_chapter_board>>'),
         )
 
         self._ctrl.register_client(self.chapterMenu)
@@ -677,7 +677,7 @@ class MainMenu:
             label=label,
             image=self.icons.addIcon,
             compound='left',
-            command=self._ctrl.add_new_section,
+            command=self._event('<<add_new_section>>'),
         )
         self.sectionMenu.disableOnLock.append(label)
 
@@ -686,7 +686,7 @@ class MainMenu:
             label=label,
             image=self.icons.addMultipleIcon,
             compound='left',
-            command=self._ctrl.add_multiple_new_sections,
+            command=self._event('<<add_multiple_new_sections>>'),
         )
         self.sectionMenu.disableOnLock.append(label)
 
@@ -704,7 +704,7 @@ class MainMenu:
         label = _('Export section descriptions for editing')
         self.sectionMenu.add_command(
             label=label,
-            command=self._ctrl.export_section_desc,
+            command=self._event('<<export_section_desc>>'),
         )
         self.sectionMenu.disableOnLock.append(label)
 
@@ -713,13 +713,13 @@ class MainMenu:
         label = _('Section table (export only)')
         self.sectionMenu.add_command(
             label=label,
-            command=self._ctrl.export_section_table,
+            command=self._event('<<export_section_table>>'),
         )
 
         label = _('Show Time table')
         self.sectionMenu.add_command(
             label=label,
-            command=self._ctrl.show_time_table,
+            command=self._event('<<show_time_table>>'),
         )
 
         self._ctrl.register_client(self.sectionMenu)
@@ -732,7 +732,7 @@ class MainMenu:
             label=label,
             image=self.icons.addIcon,
             compound='left',
-            command=self._ctrl.add_new_character,
+            command=self._event('<<add_new_character>>'),
         )
         self.characterMenu.disableOnLock.append(label)
 
@@ -748,7 +748,7 @@ class MainMenu:
             label=label,
             image=self.icons.importIcon,
             compound='left',
-            command=self._ctrl.import_character_data,
+            command=self._event('<<import_character_data>>'),
         )
         self.characterMenu.disableOnLock.append(label)
 
@@ -757,14 +757,14 @@ class MainMenu:
         label = _('Export character descriptions for editing')
         self.characterMenu.add_command(
             label=label,
-            command=self._ctrl.export_character_desc,
+            command=self._event('<<export_character_desc>>'),
         )
         self.characterMenu.disableOnLock.append(label)
 
         label = _('Export character table')
         self.characterMenu.add_command(
             label=label,
-            command=self._ctrl.export_character_table,
+            command=self._event('<<export_character_table>>'),
         )
         self.characterMenu.disableOnLock.append(label)
 
@@ -773,13 +773,13 @@ class MainMenu:
         label = _('Show table in Browser')
         self.characterMenu.add_command(
             label=label,
-            command=self._ctrl.show_character_table,
+            command=self._event('<<show_character_table>>'),
         )
 
         label = _('Show viewpoint board in browser')
         self.characterMenu.add_command(
             label=label,
-            command=self._ctrl.show_viewpoint_board,
+            command=self._event('<<show_viewpoint_board>>'),
         )
 
         self._ctrl.register_client(self.characterMenu)
@@ -792,7 +792,7 @@ class MainMenu:
             label=label,
             image=self.icons.addIcon,
             compound='left',
-            command=self._ctrl.add_new_location,
+            command=self._event('<<add_new_location>>'),
         )
         self.locationMenu.disableOnLock.append(label)
 
@@ -805,7 +805,7 @@ class MainMenu:
             label=label,
             image=self.icons.importIcon,
             compound='left',
-            command=self._ctrl.import_location_data,
+            command=self._event('<<import_location_data>>'),
         )
         self.locationMenu.disableOnLock.append(label)
 
@@ -814,14 +814,14 @@ class MainMenu:
         label = _('Export location descriptions for editing')
         self.locationMenu.add_command(
             label=label,
-            command=self._ctrl.export_location_desc,
+            command=self._event('<<export_location_desc>>'),
         )
         self.locationMenu.disableOnLock.append(label)
 
         label = _('Export location table')
         self.locationMenu.add_command(
             label=label,
-            command=self._ctrl.export_location_table,
+            command=self._event('<<export_location_table>>'),
         )
         self.locationMenu.disableOnLock.append(label)
 
@@ -830,7 +830,7 @@ class MainMenu:
         label = _('Show table in Browser')
         self.locationMenu.add_command(
             label=label,
-            command=self._ctrl.show_location_list,
+            command=self._event('<<show_location_list>>'),
         )
 
         self._ctrl.register_client(self.locationMenu)
@@ -843,7 +843,7 @@ class MainMenu:
             label=label,
             image=self.icons.addIcon,
             compound='left',
-            command=self._ctrl.add_new_item,
+            command=self._event('<<add_new_item>>'),
         )
         self.itemMenu.disableOnLock.append(label)
 
@@ -856,7 +856,7 @@ class MainMenu:
             label=label,
             image=self.icons.importIcon,
             compound='left',
-            command=self._ctrl.import_item_data,
+            command=self._event('<<import_item_data>>'),
         )
         self.itemMenu.disableOnLock.append(label)
 
@@ -865,14 +865,14 @@ class MainMenu:
         label = _('Export item descriptions for editing')
         self.itemMenu.add_command(
             label=label,
-            command=self._ctrl.export_item_desc,
+            command=self._event('<<export_item_desc>>'),
         )
         self.itemMenu.disableOnLock.append(label)
 
         label = _('Export item table')
         self.itemMenu.add_command(
             label=label,
-            command=self._ctrl.export_item_table,
+            command=self._event('<<export_item_table>>'),
         )
         self.itemMenu.disableOnLock.append(label)
 
@@ -881,7 +881,7 @@ class MainMenu:
         label = _('Show table in Browser')
         self.itemMenu.add_command(
             label=label,
-            command=self._ctrl.show_item_list,
+            command=self._event('<<show_item_list>>'),
         )
 
         self._ctrl.register_client(self.itemMenu)
@@ -897,7 +897,7 @@ class MainMenu:
         label = _('Export story structure description for editing')
         self.storyStructureMenu.add_command(
             label=label,
-            command=self._ctrl.export_story_structure_desc,
+            command=self._event('<<export_story_structure_desc>>'),
         )
         self.storyStructureMenu.disableOnLock.append(label)
 
@@ -906,7 +906,7 @@ class MainMenu:
         label = _('Show story structure board in browser')
         self.storyStructureMenu.add_command(
             label=label,
-            command=self._ctrl.show_story_structure_board,
+            command=self._event('<<show_story_structure_board>>'),
         )
 
         self._ctrl.register_client(self.storyStructureMenu)
@@ -919,7 +919,7 @@ class MainMenu:
             label=label,
             image=self.icons.addIcon,
             compound='left',
-            command=self._ctrl.add_new_plot_line,
+            command=self._event('<<add_new_plot_line>>'),
         )
         self.plotLinesMenu.disableOnLock.append(label)
 
@@ -928,7 +928,7 @@ class MainMenu:
             label=label,
             image=self.icons.addIcon,
             compound='left',
-            command=self._ctrl.add_new_plot_point,
+            command=self._event('<<add_new_plot_point>>'),
         )
         self.plotLinesMenu.disableOnLock.append(label)
 
@@ -943,7 +943,7 @@ class MainMenu:
             label=label,
             image=self.icons.importIcon,
             compound='left',
-            command=self._ctrl.import_plot_lines,
+            command=self._event('<<import_plot_lines>>'),
         )
         self.plotLinesMenu.disableOnLock.append(label)
 
@@ -954,14 +954,14 @@ class MainMenu:
             label=label,
             image=self.icons.gridIcon,
             compound='left',
-            command=self._ctrl.export_plot_grid,
+            command=self._event('<<export_plot_grid>>'),
         )
         self.plotLinesMenu.disableOnLock.append(label)
 
         label = _('Export plot line descriptions for editing')
         self.plotLinesMenu.add_command(
             label=label,
-            command=self._ctrl.export_plot_lines_desc,
+            command=self._event('<<export_plot_lines_desc>>'),
         )
         self.plotLinesMenu.disableOnLock.append(label)
 
@@ -970,25 +970,25 @@ class MainMenu:
         label = _('Plot table (export only)')
         self.plotLinesMenu.add_command(
             label=label,
-            command=self._ctrl.export_plot_list,
+            command=self._event('<<export_plot_list>>'),
         )
 
         label = _('Show Plot table in browser')
         self.plotLinesMenu.add_command(
             label=label,
-            command=self._ctrl.show_plot_table,
+            command=self._event('<<show_plot_table>>'),
         )
 
         label = _('Show Plot line board in browser')
         self.plotLinesMenu.add_command(
             label=label,
-            command=self._ctrl.show_plot_line_board,
+            command=self._event('<<show_plot_line_board>>'),
         )
 
         label = _('Show Plot grid in browser')
         self.plotLinesMenu.add_command(
             label=label,
-            command=self._ctrl.show_plot_grid,
+            command=self._event('<<show_plot_grid>>'),
         )
 
         self._ctrl.register_client(self.plotLinesMenu)
@@ -1001,7 +1001,7 @@ class MainMenu:
             label=label,
             image=self.icons.addIcon,
             compound='left',
-            command=self._ctrl.add_new_project_note,
+            command=self._event('<<add_new_project_note>>'),
         )
         self.prjNoteMenu.disableOnLock.append(label)
 
@@ -1012,7 +1012,7 @@ class MainMenu:
         label = _('Export project notes for editing')
         self.prjNoteMenu.add_command(
             label=label,
-            command=self._ctrl.export_project_notes,
+            command=self._event('<<export_project_notes>>'),
         )
         self.prjNoteMenu.disableOnLock.append(label)
 
@@ -1021,7 +1021,7 @@ class MainMenu:
         label = _('Show table in Browser')
         self.prjNoteMenu.add_command(
             label=label,
-            command=self._ctrl.show_projectnotes_list,
+            command=self._event('<<show_projectnotes_list>>'),
         )
 
         self._ctrl.register_client(self.prjNoteMenu)
@@ -1034,7 +1034,7 @@ class MainMenu:
             label=label,
             image=self.icons.manuscriptIcon,
             compound='left',
-            command=self._ctrl.export_manuscript,
+            command=self._event('<<export_manuscript>>'),
         )
         self.exportMenu.disableOnLock.append(label)
         self.exportMenu.disableOnClose.append(label)
@@ -1042,7 +1042,7 @@ class MainMenu:
         label = _('Manuscript for third-party word processing')
         self.exportMenu.add_command(
             label=label,
-            command=self._ctrl.export_proofing_manuscript,
+            command=self._event('<<export_proofing_manuscript>>'),
         )
         self.exportMenu.disableOnLock.append(label)
         self.exportMenu.disableOnClose.append(label)
@@ -1050,7 +1050,7 @@ class MainMenu:
         label = _('Manuscript including unused text')
         self.exportMenu.add_command(
             label=label,
-            command=self._ctrl.export_manuscript_with_unused,
+            command=self._event('<<export_manuscript_with_unused>>'),
         )
         self.exportMenu.disableOnLock.append(label)
         self.exportMenu.disableOnClose.append(label)
@@ -1058,7 +1058,7 @@ class MainMenu:
         label = _('Metadata text table for editing')
         self.exportMenu.add_command(
             label=label,
-            command=self._ctrl.export_metadata_text,
+            command=self._event('<<export_metadata_text>>'),
         )
         self.exportMenu.disableOnLock.append(label)
         self.exportMenu.disableOnClose.append(label)
@@ -1068,21 +1068,21 @@ class MainMenu:
         label = _('Final manuscript document (export only)')
         self.exportMenu.add_command(
             label=label,
-            command=self._ctrl.export_final_document,
+            command=self._event('<<export_final_document>>'),
         )
         self.exportMenu.disableOnClose.append(label)
 
         label = _('Brief synopsis (export only)')
         self.exportMenu.add_command(
             label=label,
-            command=self._ctrl.export_brief_synopsis,
+            command=self._event('<<export_brief_synopsis>>'),
         )
         self.exportMenu.disableOnClose.append(label)
 
         label = _('Cross references (export only)')
         self.exportMenu.add_command(
             label=label,
-            command=self._ctrl.export_cross_references,
+            command=self._event('<<export_cross_references>>'),
         )
         self.exportMenu.disableOnClose.append(label)
 
@@ -1093,7 +1093,7 @@ class MainMenu:
             label=label,
             image=self.icons.exportIcon,
             compound='left',
-            command=self._ctrl.export_xml_data_files,
+            command=self._event('<<export_xml_data_files>>'),
         )
         self.exportMenu.disableOnClose.append(label)
 
@@ -1104,7 +1104,7 @@ class MainMenu:
             label=label,
             image=self.icons.settingsIcon,
             compound='left',
-            command=self._ctrl.open_export_options,
+            command=self._event('<<open_export_options>>'),
         )
 
         self._ctrl.register_client(self.exportMenu)
@@ -1117,7 +1117,7 @@ class MainMenu:
             label=label,
             image=self.icons.settingsIcon,
             compound='left',
-            command=self._ctrl.open_backup_options,
+            command=self._event('<<open_backup_options>>'),
         )
 
         self.toolsMenu.add_separator()
@@ -1127,7 +1127,7 @@ class MainMenu:
             label=label,
             image=self.icons.installationFolderIcon,
             compound='left',
-            command=self._ctrl.open_installationFolder,
+            command=self._event('<<open_installationFolder>>'),
         )
 
         self.toolsMenu.add_separator()
@@ -1137,7 +1137,7 @@ class MainMenu:
             label=label,
             image=self.icons.pluginsIcon,
             compound='left',
-            command=self._ctrl.open_plugin_manager,
+            command=self._event('<<open_plugin_manager>>'),
         )
 
         self.toolsMenu.add_separator()
@@ -1147,7 +1147,7 @@ class MainMenu:
             label=label,
             image=self.icons.stickyNoteIcon,
             compound='left',
-            command=self._ctrl.show_notes_list,
+            command=self._event('<<show_notes_list>>'),
         )
         self.toolsMenu.disableOnClose.append(label)
 
@@ -1164,7 +1164,7 @@ class MainMenu:
             accelerator=KEYS.OPEN_HELP[1],
             image=self.icons.helpIcon,
             compound='left',
-            command=self._ctrl.open_help,
+            command=self._event('<<open_help>>'),
         )
 
         label = _('About novelibre')
@@ -1180,7 +1180,7 @@ class MainMenu:
             label=label,
             image=self.icons.homeIcon,
             compound='left',
-            command=self._ctrl.open_homepage,
+            command=self._event('<<open_homepage>>'),
         )
 
         label = f"novelibre {_('GitHub repository')}"
@@ -1188,7 +1188,7 @@ class MainMenu:
             label=label,
             image=self.icons.githubIcon,
             compound='left',
-            command=self._ctrl.open_repo,
+            command=self._event('<<open_repo>>'),
         )
 
         label = _('News about novelibre')
@@ -1196,7 +1196,7 @@ class MainMenu:
             label=label,
             image=self.icons.newsIcon,
             compound='left',
-            command=self._ctrl.open_news,
+            command=self._event('<<open_news>>'),
         )
 
         self.helpMenu.add_separator()
@@ -1277,7 +1277,7 @@ class MainMenu:
         label = _('Import')
         self.mainMenu.add_command(
             label=label,
-            command=self._ctrl.open_project_updater
+            command=self._event('<<open_project_updater>>'),
         )
         self.mainMenu.disableOnLock.append(label)
         self.mainMenu.disableOnClose.append(label)
@@ -1333,7 +1333,7 @@ class MainMenu:
         label = _('Remove this chapter, keep sections')
         self.chapterContextMenu.add_command(
             label=label,
-            command=self._ctrl.remove_chapter_keep_sections,
+            command=self._event('<<remove_chapter_keep_sections>>'),
         )
         self.chapterContextMenu.disableOnLock.append(label)
 
@@ -1358,7 +1358,7 @@ class MainMenu:
             label=label,
             image=self.icons.manuscriptIcon,
             compound='left',
-            command=self._ctrl.export_filtered_manuscript,
+            command=self._event('<<export_filtered_manuscript>>'),
         )
         self.chapterContextMenu.disableOnLock.append(label)
 
@@ -1393,14 +1393,14 @@ class MainMenu:
             label=label,
             image=self.icons.manuscriptIcon,
             compound='left',
-            command=self._ctrl.export_filtered_manuscript,
+            command=self._event('<<export_filtered_manuscript>>'),
         )
         self.characterContextMenu.disableOnLock.append(label)
 
         label = _('Export synopsis filtered by viewpoint')
         self.characterContextMenu.add_command(
             label=label,
-            command=self._ctrl.export_filtered_synopsis,
+            command=self._event('<<export_filtered_synopsis>>'),
         )
         self.characterContextMenu.disableOnLock.append(label)
 
@@ -1470,7 +1470,7 @@ class MainMenu:
             label=label,
             image=self.icons.addIcon,
             compound='left',
-            command=self._ctrl.add_new_plot_line,
+            command=self._event('<<add_new_plot_line>>'),
         )
         self.plotLineContextMenu.disableOnLock.append(label)
 
@@ -1479,7 +1479,7 @@ class MainMenu:
             label=label,
             image=self.icons.addIcon,
             compound='left',
-            command=self._ctrl.add_new_plot_point,
+            command=self._event('<<add_new_plot_point>>'),
         )
         self.plotLineContextMenu.disableOnLock.append(label)
 
@@ -1498,14 +1498,14 @@ class MainMenu:
         label = _('Change sections to Unused')
         self.plotLineContextMenu.add_command(
             label=label,
-            command=self._ctrl.exclude_plot_line,
+            command=self._event('<<exclude_plot_line>>'),
         )
         self.plotLineContextMenu.disableOnLock.append(label)
 
         label = _('Change sections to Normal')
         self.plotLineContextMenu.add_command(
             label=label,
-            command=self._ctrl.include_plot_line
+            command=self._event('<<include_plot_line>>'),
         )
         self.plotLineContextMenu.disableOnLock.append(label)
 
@@ -1516,14 +1516,14 @@ class MainMenu:
             label=label,
             image=self.icons.manuscriptIcon,
             compound='left',
-            command=self._ctrl.export_filtered_manuscript,
+            command=self._event('<<export_filtered_manuscript>>'),
         )
         self.plotLineContextMenu.disableOnLock.append(label)
 
         label = _('Export synopsis filtered by plot line')
         self.plotLineContextMenu.add_command(
             label=label,
-            command=self._ctrl.export_filtered_synopsis,
+            command=self._event('<<export_filtered_synopsis>>'),
         )
         self.plotLineContextMenu.disableOnLock.append(label)
 
@@ -1557,7 +1557,7 @@ class MainMenu:
         label = _('Insert Chapter')
         self.sectionContextMenu.add_command(
             label=label,
-            command=self._ctrl.insert_chapter,
+            command=self._event('<<insert_chapter>>'),
         )
         self.sectionContextMenu.disableOnLock.append(label)
 
@@ -1565,7 +1565,7 @@ class MainMenu:
         label = _('Join with previous')
         self.sectionContextMenu.add_command(
             label=label,
-            command=self._ctrl.join_sections,
+            command=self._event('<<join_sections>>'),
         )
         self.sectionContextMenu.disableOnLock.append(label)
 
@@ -1622,4 +1622,11 @@ class MainMenu:
         self._ctrl.register_client(self.trashContextMenu)
 
         self.contextMenu = TreeContextMenu(self._mdl, self)
+
+    def _event(self, sequence):
+
+        def callback(*_):
+            self.root.event_generate(sequence)
+
+        return callback
 
