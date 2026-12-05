@@ -63,4 +63,3 @@ class EventBindings:
         for sequence, callback in eventCallbacks.items():
             self._ui.tv.tree.bind(sequence, callback)
 
-        eventCallbacks.clear()
