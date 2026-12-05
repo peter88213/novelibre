@@ -117,7 +117,7 @@ class Toolbar(SubController):
         self.saveButton = self.new_button(
             text=_('Save'),
             image=self._ui.icons.saveIcon,
-            command=self._ctrl.save_project,
+            command=self._event('<<save_project>>'),
             accelerator=KEYS.SAVE_PROJECT[1],
         )
         self.saveButton.pack(side='left')
@@ -126,7 +126,7 @@ class Toolbar(SubController):
         self.lockButton = self.new_button(
             text=_('Lock/unlock'),
             image=self._ui.icons.lockIcon,
-            command=self._ctrl.toggle_lock,
+            command=self._event('<<toggle_lock>>'),
             disableOnLock=False,
         )
         self.lockButton.pack(side='left')
@@ -135,7 +135,7 @@ class Toolbar(SubController):
         self.updateButton = self.new_button(
             text=_('Update from manuscript'),
             image=self._ui.icons.updateFromManuscriptIcon,
-            command=self._ctrl.update_from_manuscript,
+            command=self._event('<<update_from_manuscript>>'),
         )
         self.updateButton.pack(side='left')
 
@@ -143,7 +143,7 @@ class Toolbar(SubController):
         self.manuscriptButton = self.new_button(
             text=_('Export Manuscript'),
             image=self._ui.icons.manuscriptIcon,
-            command=self._ctrl.open_manuscript,
+            command=self._event('<<open_manuscript>>'),
             disableOnLock=False,
         )
         self.manuscriptButton.pack(side='left')
@@ -154,7 +154,7 @@ class Toolbar(SubController):
         self.addElementButton = self.new_button(
             text=_('Add'),
             image=self._ui.icons.addIcon,
-            command=self._ctrl.add_new_element,
+            command=self._event('<<add_new_element>>'),
             accelerator=KEYS.ADD_ELEMENT[1],
         )
         self.addElementButton.pack(side='left')
@@ -163,7 +163,7 @@ class Toolbar(SubController):
         self.addChildButton = self.new_button(
             text=_('Add child'),
             image=self._ui.icons.addChildIcon,
-            command=self._ctrl.add_new_child,
+            command=self._event('<<add_new_child>>'),
             accelerator=KEYS.ADD_CHILD[1],
         )
         self.addChildButton.pack(side='left')
@@ -172,7 +172,7 @@ class Toolbar(SubController):
         self.addParentButton = self.new_button(
             text=_('Add parent'),
             image=self._ui.icons.addParentIcon,
-            command=self._ctrl.add_new_parent,
+            command=self._event('<<add_new_parent>>'),
             accelerator=KEYS.ADD_PARENT[1],
         )
         self.addParentButton.pack(side='left')
@@ -181,7 +181,7 @@ class Toolbar(SubController):
         self.deleteElementButton = self.new_button(
             text=_('Delete'),
             image=self._ui.icons.removeIcon,
-            command=self._ctrl.delete_elements,
+            command=self._event('<<delete_elements>>'),
             accelerator=KEYS.DELETE[1],
         )
         self.deleteElementButton.pack(side='left')
@@ -192,7 +192,7 @@ class Toolbar(SubController):
         self.cutButton = self.new_button(
             text=f"{_('Cut')} ({KEYS.CUT[1]})",
             image=self._ui.icons.cutIcon,
-            command=self._ctrl.cut_element,
+            command=self._event('<<cut_element>>'),
         )
         self.cutButton.pack(side='left')
 
@@ -200,7 +200,7 @@ class Toolbar(SubController):
         self.copyButton = self.new_button(
             text=f"{_('Copy')} ({KEYS.COPY[1]})",
             image=self._ui.icons.copyIcon,
-            command=self._ctrl.copy_element,
+            command=self._event('<<copy_element>>'),
         )
         self.copyButton.pack(side='left')
 
@@ -208,7 +208,7 @@ class Toolbar(SubController):
         self.pasteButton = self.new_button(
             text=f"{_('Paste')} ({KEYS.PASTE[1]})",
             image=self._ui.icons.pasteIcon,
-            command=self._ctrl.paste_element,
+            command=self._event('<<paste_element>>'),
         )
         self.pasteButton.pack(side='left')
 
@@ -364,4 +364,11 @@ class Toolbar(SubController):
     def unlock(self):
         for button in self.disableOnLock:
             button.config(state='normal')
+
+    def _event(self, sequence):
+
+        def callback(*_):
+            self._ui.root.event_generate(sequence)
+
+        return callback
 
