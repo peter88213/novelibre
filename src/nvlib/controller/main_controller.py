@@ -7,6 +7,7 @@ License: GNU GPLv3 (https://www.gnu.org/licenses/gpl-3.0.en.html)
 import os
 import sys
 
+from nvlib.controller.command.cmd_history import CmdHistory
 from nvlib.controller.commands import Commands
 from nvlib.controller.event_bindings import EventBindings
 from nvlib.controller.plugin.plugin_collection import PluginCollection
@@ -63,6 +64,9 @@ class MainController(SubController, Commands, EventBindings):
         # Strictly speaking, this breaks the MVC pattern, since the
         # model depends on a data structure defined by the GUI framework.
         self._mdl.tree = self._ui.tv.tree
+
+        #--- Initialize the command stack.
+        self.cmdHistory = CmdHistory(self._mdl, self)
 
         #--- Initialize services.
         # Services are strategy classes used to implement
