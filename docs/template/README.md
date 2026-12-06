@@ -1,11 +1,5 @@
-[![Download the latest release](docs/img/download-button.png)](https://github.com/peter88213/novelibre/raw/main/dist/novelibre_v$Version.pyz)
-[![Changelog](docs/img/changelog-button.png)](docs/changelog.md)
-[![News/Feedback](docs/img/news-button.png)](https://github.com/peter88213/novelibre/discussions)
-[![Online help](docs/img/help-button.png)](https://peter88213.github.io/nvhelp-en/)
-
+# ![novelibre](docs/img/novelibre.png)
 [![Deutsch](docs/img/germany.png)](https://peter88213.github.io/novelibre-de/)
-
-# ![N](docs/img/nLogo32.png) novelibre
 
 *novelibre* helps novelists to plan extensive novels and to keep track of them
 during creation and revision.
@@ -136,7 +130,7 @@ This is how the Python launcher looks on the Linux Mint desktop:
 
 *Writer* macros that may come in handy when editing your manuscript.
 
-- [novelibre-tools](https://github.com/peter88213/novelibre-tools/):
+- [novelibre-tools](https://peter88213.github.io/novelibre-tools/):
   OpenOffice/LibreOffice extension for processing documents 
   in connection with *novelibre*.
 - [StyleSwitcher](https://peter88213.github.io/StyleSwitcher/):
