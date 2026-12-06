@@ -1,8 +1,9 @@
-[Home](https://peter88213.github.io/novelibre-en/) > Repository home
+[Home](https://peter88213.github.io/novelibre-en/) > Download page
 
 ---
 
 [![novelibre](docs/img/novelibre.png)](https://peter88213.github.io/novelibre-en/)
+
 [![Deutsch](docs/img/germany.png)](https://peter88213.github.io/novelibre-de/)
 
 *novelibre* helps novelists to plan extensive novels and to keep track of them

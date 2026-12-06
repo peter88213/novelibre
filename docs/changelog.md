@@ -1,4 +1,4 @@
-[Home](https://peter88213.github.io/novelibre-en/) > [Repository home](../) > Changelog
+[Home](https://peter88213.github.io/novelibre-en/) > [Download page](../) > Changelog
 
 ------------------------------------------------------------------------
 
