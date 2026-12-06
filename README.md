@@ -59,7 +59,7 @@ The package is also available in zip format:
 ### Strongly recommended
 
 - You might want to install the 
-  [nv_updater](https://github.com/peter88213/nv_updater/) 
+  [nv_updater](https://peter88213.github.io/nv_updater/) 
   update checker and run it from time to time. 
 
 
