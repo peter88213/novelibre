@@ -1,4 +1,4 @@
-[Project homepage](../) > Instructions for use
+[Home](https://peter88213.github.io/novelibre-en/) > [Repository home](https://peter88213.github.io/novelibre) > Instructions for use
 
 --- 
 

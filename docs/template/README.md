@@ -1,3 +1,7 @@
+[Home](https://peter88213.github.io/novelibre-en/) > Repository home
+
+---
+
 [![novelibre](docs/img/novelibre.png)](https://peter88213.github.io/novelibre-en/)
 [![Deutsch](docs/img/germany.png)](https://peter88213.github.io/novelibre-de/)
 

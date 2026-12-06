@@ -1,4 +1,4 @@
-[Repository home](../) > Plugins
+[Home](https://peter88213.github.io/novelibre-en/) > [Repository home](../) > Plugins
 
 ---
 
