@@ -312,7 +312,8 @@ Refactored the code for Python 3.14.
 
 ### Version 5.55.11
 
-> [!IMPORTANT]
+> **Important**
+>
 > The file format has been upgraded from version 1.9 to version 1.10.
 > *.novx* files created with *novelibre* version 5.55+ 
 > cannot be read with older *novelibre* versions. 
@@ -619,7 +620,8 @@ Highlighting sections (#79).
 
 ### Version 5.44.4
 
-> [!IMPORTANT]
+> **Important**
+>
 > The file format has been upgraded from version 1.8 to version 1.9.
 > *.novx* files created with *novelibre* version 5.44.4+ 
 > cannot be read with older *novelibre* versions. 
@@ -694,7 +696,8 @@ Highlighting sections (#79).
 - Fixed a bug where a new project cannot be created from a timeline while no other project is open.
 - Refactored the novx XML reading and writing code. 
 
-> [!IMPORTANT]
+> **Important**
+>
 > The *nv_timeline* plugin must be updated to version 5.5+, if installed.
 
 #### API changes
@@ -873,7 +876,8 @@ cannot be read with older *novelibre* versions.
 
 ### Version 5.29.8
 
-> [!IMPORTANT]
+> **Important**
+>
 > The backup file format has been changed to `.zip`.
 > If you are already using the backup feature, 
 > you may want to delete your `.novx#` files manually.   
@@ -1947,7 +1951,8 @@ Based on novxlib 3.3.0
 - Try to fix broken links (#17).
 - API update due to the changes in novxlib.
 
-> [!IMPORTANT]
+> **Important**
+>
 > For *novelibre* version 3.6, the following plugins and tools must be updated to work with the version 1.3 file format:
 >
 > - [Timeline plugin](https://github.com/peter88213/nv_timeline/)
@@ -1967,7 +1972,8 @@ Based on novxlib 3.2.0
 
 - Fixed a regression from version 3.0.0 where plot lines and plot points cannot be deleted.
 
-> [!IMPORTANT]
+> **Important**
+>
 > For *novelibre* version 3.5, the following plugins and tools must be updated to work with the version 1.2 file format:
 >
 > - [Timeline plugin](https://github.com/peter88213/nv_timeline/)

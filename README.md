@@ -40,7 +40,8 @@ For more information, see the [novelibre home page](https://peter88213.github.io
 
 Download the latest release [novelibre_v5.69.0.pyz](https://github.com/peter88213/novelibre/raw/main/dist/novelibre_v5.69.0.pyz) (310 KB)
 
-> [!IMPORTANT]
+> **Important**
+>
 > Many web browsers recognize the download as an executable file and offer to open it immediately. 
 > This starts the installation under Windows.
 > 
