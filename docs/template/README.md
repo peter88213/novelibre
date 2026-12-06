@@ -1,4 +1,4 @@
-# ![novelibre](docs/img/novelibre.png)
+[![novelibre](docs/img/novelibre.png)](https://peter88213.github.io/novelibre-en/)
 [![Deutsch](docs/img/germany.png)](https://peter88213.github.io/novelibre-de/)
 
 *novelibre* helps novelists to plan extensive novels and to keep track of them
