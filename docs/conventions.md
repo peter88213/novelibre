@@ -1,4 +1,4 @@
-[Home](https://peter88213.github.io/novelibre-en/) > [Download page](../) > Conventions
+[Home](https://peter88213.github.io/novelibre-en/) > [Documentation](https://peter88213.github.io/novelibre-en/Documentation/) > Conventions
 
 ---
 
