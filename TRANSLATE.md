@@ -1,4 +1,4 @@
-[Home](https://peter88213.github.io/novelibre-en/) > [Documentation](https://peter88213.github.io/novelibre-en/documentation.html/) > Conventions
+[Home](https://peter88213.github.io/novelibre-en/) > [Documentation](https://peter88213.github.io/novelibre-en/documentation.html) > Conventions
 
 ---
 # Translations: the technical details
