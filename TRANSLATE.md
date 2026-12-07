@@ -1,7 +1,8 @@
 # Translations: the technical details
 
 
-> [!IMPORTANT]
+> **Important**
+>
 > This page explains how translations are generated "behind the scenes."
 > If you simply want to contribute translations, you generally don't need to know this.
 > All you need to do is edit the *.po text files for the language packs. 
