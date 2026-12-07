@@ -1,0 +1,15 @@
+"""Provide a command class for adding a new location to the project tree.
+
+Copyright (c) 2026 Peter Triesberger
+For further information see https://github.com/peter88213/
+License: GNU GPLv3 (https://www.gnu.org/licenses/gpl-3.0.en.html)
+"""
+from nvlib.controller.command.cmd_add_new_element import CmdAddNewElement
+
+
+class CmdAddNewLocation(CmdAddNewElement):
+
+    def execute(self):
+        elemId = self._elementMgr.add_new_location(**self._kwargs)
+        self._elemIds = [elemId]
+        return elemId

@@ -447,6 +447,10 @@ class ElementManager(ServiceBase):
             except:
                 return
 
+        if not elements or not elements[0]:
+            # depending on the command history
+            return
+
         if self._ui.tv.tree.prev(elements[0]):
             newSelection = self._ui.tv.tree.prev(elements[0])
         else:

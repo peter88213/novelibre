@@ -7,7 +7,16 @@ License: GNU GPLv3 (https://www.gnu.org/licenses/gpl-3.0.en.html)
 import os
 import webbrowser
 
+from nvlib.controller.command.cmd_add_multiple_new_chapters import CmdAddMultipleNewChapters
+from nvlib.controller.command.cmd_add_multiple_new_sections import CmdAddMultipleNewSections
+from nvlib.controller.command.cmd_add_new_chapter import CmdAddNewChapter
+from nvlib.controller.command.cmd_add_new_character import CmdAddNewCharacter
+from nvlib.controller.command.cmd_add_new_child import CmdAddNewChild
+from nvlib.controller.command.cmd_add_new_element import CmdAddNewElement
 from nvlib.controller.command.cmd_add_new_elements import CmdAddNewElements
+from nvlib.controller.command.cmd_add_new_item import CmdAddNewItem
+from nvlib.controller.command.cmd_add_new_location import CmdAddNewLocation
+from nvlib.controller.command.cmd_add_new_parent import CmdAddNewParent
 from nvlib.gui.pop_up.backup_options_dialog import BackupOptionsDialog
 from nvlib.gui.pop_up.export_options_dialog import ExportOptionsDialog
 from nvlib.gui.pop_up.plugin_manager_dialog import PluginManagerDialog
@@ -16,8 +25,8 @@ from nvlib.gui.pop_up.view_options_dialog import ViewOptionsDialog
 from nvlib.novx_globals import BRF_SYNOPSIS_SUFFIX
 from nvlib.novx_globals import CHAPTERLIST_SUFFIX
 from nvlib.novx_globals import CHAPTERS_SUFFIX
-from nvlib.novx_globals import CHAPTER_PREFIX
 from nvlib.novx_globals import CHAPTER_BOARD_SUFFFIX
+from nvlib.novx_globals import CHAPTER_PREFIX
 from nvlib.novx_globals import CHARACTERS_SUFFIX
 from nvlib.novx_globals import CHARACTER_PREFIX
 from nvlib.novx_globals import CHARACTER_REPORT_SUFFIX
@@ -25,8 +34,8 @@ from nvlib.novx_globals import CHARLIST_SUFFIX
 from nvlib.novx_globals import DATA_SUFFIX
 from nvlib.novx_globals import ELEMENT_NOTES_SUFFIX
 from nvlib.novx_globals import FULL_MANUSCRIPT_SUFFIX
-from nvlib.novx_globals import GRID_SUFFIX
 from nvlib.novx_globals import GRID_REPORT_SUFFIX
+from nvlib.novx_globals import GRID_SUFFIX
 from nvlib.novx_globals import ITEMLIST_SUFFIX
 from nvlib.novx_globals import ITEMS_SUFFIX
 from nvlib.novx_globals import ITEM_PREFIX
@@ -40,9 +49,9 @@ from nvlib.novx_globals import METADATA_TEXT_SUFFIX
 from nvlib.novx_globals import PARTLIST_SUFFIX
 from nvlib.novx_globals import PARTS_SUFFIX
 from nvlib.novx_globals import PLOTLINES_SUFFIX
+from nvlib.novx_globals import PLOTLIST_SUFFIX
 from nvlib.novx_globals import PLOT_LINE_BOARD_SUFFIX
 from nvlib.novx_globals import PLOT_LINE_PREFIX
-from nvlib.novx_globals import PLOTLIST_SUFFIX
 from nvlib.novx_globals import PROJECTNOTES_REPORT_SUFFIX
 from nvlib.novx_globals import PROJECTNOTES_SUFFIX
 from nvlib.novx_globals import PROOF_SUFFIX
@@ -62,25 +71,21 @@ from nvlib.nv_globals import REPO_URL
 class Commands:
     """Methods for callback functions."""
 
-    def add_multiple_new_chapters(self):
+    def add_multiple_new_chapters(self, event=None):
         """Ask how many chapters are to be added, then call the controller."""
         if not self.check_lock():
-            newIds = self.elementManager.add_multiple_new_chapters()
-            self.cmdHistory.execute(
-                CmdAddNewElements(self.elementManager, newIds)
+            return self.cmdHistory.execute(
+                CmdAddMultipleNewChapters(self.elementManager)
             )
-            return newIds
 
-    def add_multiple_new_sections(self):
+    def add_multiple_new_sections(self, event=None):
         """Ask how many sections are to be added, then call the controller."""
         if not self.check_lock():
-            newIds = self.elementManager.add_multiple_new_sections()
-            self.cmdHistory.execute(
-                CmdAddNewElements(self.elementManager, newIds)
+            return self.cmdHistory.execute(
+                CmdAddMultipleNewSections(self.elementManager)
             )
-            return newIds
 
-    def add_new_chapter(self, **kwargs):
+    def add_new_chapter(self, event=None, **kwargs):
         """Create a chapter instance and add it to the novel.
              
         Optional keyword arguments:
@@ -92,13 +97,11 @@ class Commands:
         Return the chapter ID, if successful.
         """
         if not self.check_lock():
-            newId = self.elementManager.add_new_chapter(**kwargs)
-            self.cmdHistory.execute(
-                CmdAddNewElements(self.elementManager, [newId])
+            return self.cmdHistory.execute(
+                CmdAddNewChapter(self.elementManager, **kwargs)
             )
-            return newId
 
-    def add_new_character(self, **kwargs):
+    def add_new_character(self, event=None, **kwargs):
         """Create a character instance and add it to the novel.
         
         Optional keyword arguments:
@@ -110,11 +113,9 @@ class Commands:
         Return the element's ID, if successful.
         """
         if not self.check_lock():
-            newId = self.elementManager.add_new_character(**kwargs)
-            self.cmdHistory.execute(
-                CmdAddNewElements(self.elementManager, [newId])
+            return self.cmdHistory.execute(
+                CmdAddNewCharacter(self.elementManager, **kwargs)
             )
-            return newId
 
     def add_new_child(self, event=None):
         """Add a child element to an element.
@@ -122,11 +123,9 @@ class Commands:
         What kind of element is added, depends on the selection's prefix.
         """
         if not self.check_lock():
-            newId = self.elementManager.add_new_child()
-            self.cmdHistory.execute(
-                CmdAddNewElements(self.elementManager, [newId])
+            return self.cmdHistory.execute(
+                CmdAddNewChild(self.elementManager)
             )
-            return newId
 
     def add_new_element(self, event=None):
         """Create an element instance and add it to the novel.
@@ -134,13 +133,11 @@ class Commands:
         What kind of element is added, depends on the selection's prefix.
         """
         if not self.check_lock():
-            newId = self.elementManager.add_new_element()
-            self.cmdHistory.execute(
-                CmdAddNewElements(self.elementManager, [newId])
+            return self.cmdHistory.execute(
+                CmdAddNewElement(self.elementManager)
             )
-            return newId
 
-    def add_new_item(self, **kwargs):
+    def add_new_item(self, event=None, **kwargs):
         """Create an item instance and add it to the novel.
         
         Optional keyword arguments:
@@ -150,13 +147,11 @@ class Commands:
         Return the element's ID, if successful.
         """
         if not self.check_lock():
-            newId = self.elementManager.add_new_item(**kwargs)
-            self.cmdHistory.execute(
-                CmdAddNewElements(self.elementManager, [newId])
+            return self.cmdHistory.execute(
+                CmdAddNewItem(self.elementManager, **kwargs)
             )
-            return newId
 
-    def add_new_location(self, **kwargs):
+    def add_new_location(self, event=None, **kwargs):
         """Create a location instance and add it to the novel.
         
         Optional keyword arguments:
@@ -166,11 +161,9 @@ class Commands:
         Return the element's ID, if successful.
         """
         if not self.check_lock():
-            newId = self.elementManager.add_new_location(**kwargs)
-            self.cmdHistory.execute(
-                CmdAddNewElements(self.elementManager, [newId])
+            return self.cmdHistory.execute(
+                CmdAddNewLocation(self.elementManager, **kwargs)
             )
-            return newId
 
     def add_new_parent(self, event=None):
         """Add a parent element to an element.
@@ -178,13 +171,11 @@ class Commands:
         What kind of element is added, depends on the selection's prefix.
         """
         if not self.check_lock():
-            newId = self.elementManager.add_new_parent()
-            self.cmdHistory.execute(
-                CmdAddNewElements(self.elementManager, [newId])
+            return self.cmdHistory.execute(
+                CmdAddNewParent(self.elementManager)
             )
-            return newId
 
-    def add_new_part(self, **kwargs):
+    def add_new_part(self, event=None, **kwargs):
         """Create a part instance and add it to the novel.
         
         Optional keyword arguments:
@@ -202,7 +193,7 @@ class Commands:
             )
             return newId
 
-    def add_new_plot_line(self, **kwargs):
+    def add_new_plot_line(self, event=None, **kwargs):
         """Create a plot line instance and add it to the novel.
         
         Optional keyword arguments:
@@ -218,7 +209,7 @@ class Commands:
             )
             return newId
 
-    def add_new_plot_point(self, **kwargs):
+    def add_new_plot_point(self, event=None, **kwargs):
         """Create a plot point instance and add it to the novel.
         
         Optional keyword arguments:
@@ -234,7 +225,7 @@ class Commands:
             )
             return newId
 
-    def add_new_project_note(self, **kwargs):
+    def add_new_project_note(self, event=None, **kwargs):
         """Create a Project note instance and add it to the novel.
         
         Optional keyword arguments:
@@ -250,7 +241,7 @@ class Commands:
             )
             return newId
 
-    def add_new_section(self, **kwargs):
+    def add_new_section(self, event=None, **kwargs):
         """Create a section instance and add it to the novel.
         
         Optional keyword arguments:
@@ -275,7 +266,7 @@ class Commands:
             )
             return newId
 
-    def add_new_stage(self, **kwargs):
+    def add_new_stage(self, event=None, **kwargs):
         """Create a stage instance and add it to the novel.
         
         Optional keyword arguments:
@@ -293,7 +284,7 @@ class Commands:
             )
             return newId
 
-    def clone_section(self, scId=None):
+    def clone_section(self, event=None, scId=None):
         """Create a duplicate of the section scId and add it to the novel.
         
         - Place the cloned section after the original. 
@@ -342,7 +333,7 @@ class Commands:
             self.elementManager.delete_elements(elements)
         return 'break'
 
-    def discard_manuscript(self):
+    def discard_manuscript(self, event=None):
         """Rename the current editable manuscript. 
         
         This might be useful to avoid confusion in certain cases.

@@ -1,4 +1,4 @@
-"""Provide a command class for adding new chapters.
+"""Provide a base command class for adding new elements to the project tree.
 
 Copyright (c) 2026 Peter Triesberger
 For further information see https://github.com/peter88213/novelibre
@@ -9,12 +9,12 @@ from nvlib.controller.command.command import Command
 
 class CmdAddNewElements(Command):
 
-    def __init__(self, elementMgr, elemIds):
+    def __init__(self, elementMgr, elemIds=None):
         self._elementMgr = elementMgr
         self._elemIds = elemIds
 
     def execute(self):
-        pass
+        return self._elemIds
 
     def undo(self):
         self._elementMgr.delete_elements(
