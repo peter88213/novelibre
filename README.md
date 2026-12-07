@@ -91,7 +91,7 @@ Then you can drag/drop *.pyz* files onto this launcher to conveniently install *
 
 This is how the Python launcher looks on the Linux Mint desktop:
 
-![Linux Mint screenshot](docs/Screenshots/python_launcher.png)
+![Linux Mint screenshot](docs/img/python_launcher.png)
 
 ---
 

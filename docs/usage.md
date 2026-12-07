@@ -2,7 +2,10 @@
 
 --- 
 
-The *novelibre* Python program provides a tree view for novels written with OpenOffice or LibreOffice *Writer*.
+*novelibre* helps novelists to plan extensive novels and to keep track of them during creation and revision.
+
+*novelibre* is designed for writers who are familiar with OpenOffice or LibreOffice. 
+
 
 # Instructions for use
 
@@ -57,9 +60,8 @@ You can either
 # [Online help](https://peter88213.github.io/nvhelp-en)
 
 
-You can open the online help page with **Help > Online help**.
+You can open the online help page with **Help > User guide**.
 
-![Online help screenshot](Screenshots/help01.png)
 
 --- 
 
