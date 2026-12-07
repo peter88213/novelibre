@@ -1,4 +1,8 @@
-# Contributing
+[Home](https://peter88213.github.io/novelibre-en/) > [Download page](../) > Contribution guidelines
+
+---
+
+# Contribution guidelines
 
 ## General
 
