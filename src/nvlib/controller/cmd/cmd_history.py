@@ -21,11 +21,11 @@ class CmdHistory(list):
 
         if self:
             self.pop().undo()
-            print('undone')
+            return
+            # for the time being; not all commands are stored in the history yet
+
             if not self:
                 # All changes undone; reset the modification flag.
                 self._mdl.isModified = False
                 self._ctrl.update_status()
-        else:
-            print('not undone')
 
