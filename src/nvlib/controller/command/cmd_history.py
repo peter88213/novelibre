@@ -15,7 +15,7 @@ class CmdHistory(list):
 
     def execute(self, command, event=None):
         self.append(command)
-        command.execute()
+        return command.execute()
 
     def undo(self, event=None):
 
