@@ -7,16 +7,22 @@ License: GNU GPLv3 (https://www.gnu.org/licenses/gpl-3.0.en.html)
 import os
 import webbrowser
 
-from nvlib.controller.command.cmd_add_multiple_new_chapters import CmdAddMultipleNewChapters
-from nvlib.controller.command.cmd_add_multiple_new_sections import CmdAddMultipleNewSections
-from nvlib.controller.command.cmd_add_new_chapter import CmdAddNewChapter
-from nvlib.controller.command.cmd_add_new_character import CmdAddNewCharacter
-from nvlib.controller.command.cmd_add_new_child import CmdAddNewChild
-from nvlib.controller.command.cmd_add_new_element import CmdAddNewElement
-from nvlib.controller.command.cmd_add_new_elements import CmdAddNewElements
-from nvlib.controller.command.cmd_add_new_item import CmdAddNewItem
-from nvlib.controller.command.cmd_add_new_location import CmdAddNewLocation
-from nvlib.controller.command.cmd_add_new_parent import CmdAddNewParent
+from nvlib.controller.cmd.cmd_add_multiple_new_chapters import CmdAddMultipleNewChapters
+from nvlib.controller.cmd.cmd_add_multiple_new_sections import CmdAddMultipleNewSections
+from nvlib.controller.cmd.cmd_add_new_chapter import CmdAddNewChapter
+from nvlib.controller.cmd.cmd_add_new_character import CmdAddNewCharacter
+from nvlib.controller.cmd.cmd_add_new_child import CmdAddNewChild
+from nvlib.controller.cmd.cmd_add_new_element import CmdAddNewElement
+from nvlib.controller.cmd.cmd_add_new_item import CmdAddNewItem
+from nvlib.controller.cmd.cmd_add_new_location import CmdAddNewLocation
+from nvlib.controller.cmd.cmd_add_new_parent import CmdAddNewParent
+from nvlib.controller.cmd.cmd_add_new_part import CmdAddNewPart
+from nvlib.controller.cmd.cmd_add_new_plot_line import CmdAddNewPlotLine
+from nvlib.controller.cmd.cmd_add_new_plot_point import CmdAddNewPlotPoint
+from nvlib.controller.cmd.cmd_add_new_project_note import CmdAddNewProjectNote
+from nvlib.controller.cmd.cmd_add_new_section import CmdAddNewSection
+from nvlib.controller.cmd.cmd_add_new_stage import CmdAddNewStage
+from nvlib.controller.cmd.cmd_clone_section import CmdCloneSection
 from nvlib.gui.pop_up.backup_options_dialog import BackupOptionsDialog
 from nvlib.gui.pop_up.export_options_dialog import ExportOptionsDialog
 from nvlib.gui.pop_up.plugin_manager_dialog import PluginManagerDialog
@@ -66,7 +72,6 @@ from nvlib.novx_globals import XREF_SUFFIX
 from nvlib.nv_globals import HOME_URL
 from nvlib.nv_globals import NEWS_URL
 from nvlib.nv_globals import REPO_URL
-from nvlib.controller.command.cmd_clone_section import CmdCloneSection
 
 
 class Commands:
@@ -188,11 +193,9 @@ class Commands:
         Return the chapter ID, if successful.
         """
         if not self.check_lock():
-            newId = self.elementManager.add_new_part(**kwargs)
-            self.cmdHistory.execute(
-                CmdAddNewElements(self.elementManager, [newId])
+            return self.cmdHistory.execute(
+                CmdAddNewPart(self.elementManager, **kwargs)
             )
-            return newId
 
     def add_new_plot_line(self, event=None, **kwargs):
         """Create a plot line instance and add it to the novel.
@@ -204,11 +207,9 @@ class Commands:
         Return the plot line ID, if successful.
         """
         if not self.check_lock():
-            newId = self.elementManager.add_new_plot_line(**kwargs)
-            self.cmdHistory.execute(
-                CmdAddNewElements(self.elementManager, [newId])
+            return self.cmdHistory.execute(
+                CmdAddNewPlotLine(self.elementManager, **kwargs)
             )
-            return newId
 
     def add_new_plot_point(self, event=None, **kwargs):
         """Create a plot point instance and add it to the novel.
@@ -220,11 +221,9 @@ class Commands:
         Return the plot point ID, if successful.
         """
         if not self.check_lock():
-            newId = self.elementManager.add_new_plot_point(**kwargs)
-            self.cmdHistory.execute(
-                CmdAddNewElements(self.elementManager, [newId])
+            return self.cmdHistory.execute(
+                CmdAddNewPlotPoint(self.elementManager, **kwargs)
             )
-            return newId
 
     def add_new_project_note(self, event=None, **kwargs):
         """Create a Project note instance and add it to the novel.
@@ -236,11 +235,9 @@ class Commands:
         Return the element's ID, if successful.
         """
         if not self.check_lock():
-            newId = self.elementManager.add_new_project_note(**kwargs)
-            self.cmdHistory.execute(
-                CmdAddNewElements(self.elementManager, [newId])
+            return self.cmdHistory.execute(
+                CmdAddNewProjectNote(self.elementManager, **kwargs)
             )
-            return newId
 
     def add_new_section(self, event=None, **kwargs):
         """Create a section instance and add it to the novel.
@@ -261,11 +258,9 @@ class Commands:
         Return the section ID, if successful.
         """
         if not self.check_lock():
-            newId = self.elementManager.add_new_section(**kwargs)
-            self.cmdHistory.execute(
-                CmdAddNewElements(self.elementManager, [newId])
+            return self.cmdHistory.execute(
+                CmdAddNewSection(self.elementManager, **kwargs)
             )
-            return newId
 
     def add_new_stage(self, event=None, **kwargs):
         """Create a stage instance and add it to the novel.
@@ -279,11 +274,9 @@ class Commands:
         Return the section ID, if successful.
         """
         if not self.check_lock():
-            newId = self.elementManager.add_new_stage(**kwargs)
-            self.cmdHistory.execute(
-                CmdAddNewElements(self.elementManager, [newId])
+            return self.cmdHistory.execute(
+                CmdAddNewStage(self.elementManager, **kwargs)
             )
-            return newId
 
     def clone_section(self, event=None, scId=None):
         """Create a duplicate of the section scId and add it to the novel.

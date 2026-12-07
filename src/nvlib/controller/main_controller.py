@@ -7,7 +7,7 @@ License: GNU GPLv3 (https://www.gnu.org/licenses/gpl-3.0.en.html)
 import os
 import sys
 
-from nvlib.controller.command.cmd_history import CmdHistory
+from nvlib.controller.cmd.cmd_history import CmdHistory
 from nvlib.controller.commands import Commands
 from nvlib.controller.event_bindings import EventBindings
 from nvlib.controller.plugin.plugin_collection import PluginCollection

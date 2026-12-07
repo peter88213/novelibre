@@ -8,7 +8,7 @@ from abc import ABC
 from abc import abstractmethod
 
 
-class Command(ABC):
+class Cmd(ABC):
 
     @abstractmethod
     def execute(self):
