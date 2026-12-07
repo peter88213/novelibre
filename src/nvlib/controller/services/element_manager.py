@@ -431,7 +431,7 @@ class ElementManager(ServiceBase):
         self.view_new_element(newNode)
         return newNode
 
-    def delete_elements(self, elements=None, ask=True):
+    def delete_elements(self, elements=None, ask=True, trash=True):
         """Delete elements and their children.
         
         Optional arguments:
@@ -543,7 +543,7 @@ class ElementManager(ServiceBase):
                 deletedChildren.extend(
                     self._ui.tv.tree.get_children(elemId)
                 )
-            self._mdl.delete_element(elemId)
+            self._mdl.delete_element(elemId, trash=trash)
             if elemId == elements[0]:
                 selectAfterDeleting = newSelection
         self._ui.tv.go_to_node(selectAfterDeleting)

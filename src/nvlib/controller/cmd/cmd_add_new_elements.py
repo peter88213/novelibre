@@ -17,4 +17,5 @@ class CmdAddNewElements(Cmd):
         self._elementMgr.delete_elements(
             elements=self._elemIds,
             ask=False,
+            trash=False,
         )
