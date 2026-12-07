@@ -66,6 +66,7 @@ from nvlib.novx_globals import XREF_SUFFIX
 from nvlib.nv_globals import HOME_URL
 from nvlib.nv_globals import NEWS_URL
 from nvlib.nv_globals import REPO_URL
+from nvlib.controller.command.cmd_clone_section import CmdCloneSection
 
 
 class Commands:
@@ -293,11 +294,9 @@ class Commands:
         Return the section ID, if successful.
         """
         if not self.check_lock():
-            newId = self.elementManager.clone_section(scId)
-            self.cmdHistory.execute(
-                CmdAddNewElements(self.elementManager, [newId])
+            return self.cmdHistory.execute(
+                CmdCloneSection(self.elementManager, scId=scId)
             )
-            return newId
 
     def close_project(self, event=None, doNotSave=False):
         """Close the current project.
