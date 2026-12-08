@@ -91,21 +91,7 @@ Then you can drag/drop *.pyz* files onto this launcher to conveniently install *
 
 This is how the Python launcher looks on the Linux Mint desktop:
 
-![Linux Mint screenshot](docs/Screenshots/python_launcher.png)
-
----
-
-## Documentation
-
-- [novelibre User guide](https://peter88213.github.io/nvhelp-en/) - Online manual in English.
-- [novelibre Wiki](https://github.com/peter88213/novelibre/wiki) - Tutorials.
-- [novelibre Benutzerhandbuch](https://peter88213.github.io/nvhelp-de/) - Online manual in German.
-- [novelibre development kanban board](https://github.com/users/peter88213/projects/14) - Planned features and deveopment progress.
-
-## Contact
-
-- [novelibre discussions](https://github.com/peter88213/novelibre/discussions) - The right place to give feedback, ask questions, and make suggestions.
-- [novelibre issues](https://github.com/peter88213/novelibre/issues) - The right place to report bugs.
+![Linux Mint screenshot](docs/img/python_launcher.png)
 
 ---
 
@@ -116,36 +102,7 @@ This is how the Python launcher looks on the Linux Mint desktop:
 - The icons are based on the [Eva Icons](https://akveo.github.io/eva-icons/#/), published under the [MIT License](http://www.opensource.org/licenses/mit-license.php). The original black and white icons were colored for this application by the maintainer. 
 - The flag icons are from [Flaticon.com](https://www.flaticon.com/free-icons/flag).
 
-## See also
   
-### Plugins
-
-[List of all plugins](docs/plugins.md)
-
-
-### Utilities
-
-- [scap_novx](https://github.com/peter88213/scap_novx/): A Python script for generating a novelibre project from a Scapple outline.
-- [novx_xtg](https://github.com/peter88213/novx_xtg/): A Python script for exporting XPress tagged text from novelibre projects.
-- [novx_html](https://github.com/peter88213/novx_html/): A template-based html exporter for novelibre.
-
-
-### OpenOffice/LibreOffice extensions
-
-*Writer* macros that may come in handy when editing your manuscript.
-
-- [novelibre-tools](https://peter88213.github.io/novelibre-tools/):
-  OpenOffice/LibreOffice extension for processing documents 
-  in connection with *novelibre*.
-- [StyleSwitcher](https://peter88213.github.io/StyleSwitcher/):
-  Quickly switch between the style sheets of different document templates. 
-- [curly](https://peter88213.github.io/curly/):
-  Conversion of "curly quotes", 
-  typographical apostrophes, ellipses and so on
-  in several languages.
-- [emph](https://peter88213.github.io/emph/):
-  Use character styles instead of direct formatting to mark up text.
-
 
 ## License
 
