@@ -130,7 +130,7 @@ The official release branch on GitHub is *main*.
 
 ### Conventions
 
-See the [coding conventions page](docs/conventions.md)
+See the [coding conventions page](https://peter88213.github.io/novelibre-en/conventions.html)
 
 ## Development tools
 
