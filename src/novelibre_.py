@@ -160,7 +160,7 @@ def main():
     #--- Run the GUI application.
     ui.start()
 
-    #--- Save project specific configuration
+    #--- Save configuration.
     for keyword in prefs:
         if keyword in configuration.options:
             configuration.options[keyword] = prefs[keyword]
