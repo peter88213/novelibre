@@ -66,7 +66,8 @@ My open-source projects, of course, do not fall into this category and are prima
 driven by the sheer joy of creating them. 
 Nevertheless, I cannot free myself from certain deep-seated convictions, 
 such as the belief that released software must be reliable 
-and that development decisions must be made competently and with careful consideration. 
+and that design decisions must be made competently and with careful consideration
+by a responsible person. 
 For this reason, my FOSS projects are not intended to be a playground for "vibe coders"
 and users of generative or agentic AI.
 **No AI automation or agentic tools are used anywhere in this project. 
