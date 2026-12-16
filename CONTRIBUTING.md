@@ -60,20 +60,17 @@
 
 ## AI policy
 
-I consider code to be creative work, and I have a strong preference for 
-contributions designed by actual humans over the average and 
-mediocre output of agentic and generative AI.
-
-In general, so-called vibe coding does not meet my code quality requirements, so this project is not suitable for such contributions in any case. 
-The licensing implications around generated code are also unclear, 
-as AI models are trained on material without consent or concern for original licensing.
-
-No AI automation or agentic tools are used anywhere in this project. 
-Do not use your AI agents on your contributions either. 
-Commits listed in any way as authored by, signed off by, or assisted by, 
-AI tools are explicitly not allowed. 
-Pull requests containing such commits will be rejected. 
-You should also not commit AI-specific files into the code repository. 
+My professional background is in the development of safety-critical embedded systems 
+(to be specific: in accordance with the former EN 50128 standard). 
+My open-source projects, of course, do not fall into this category and are primarily 
+driven by the sheer joy of creating them. 
+Nevertheless, I cannot free myself from certain deep-seated convictions, 
+such as the belief that released software must be reliable 
+and that development decisions must be made competently and with careful consideration. 
+For this reason, my FOSS projects are not intended to be a playground for "vibe coders"
+and users of generative or agentic AI.
+**No AI automation or agentic tools are used anywhere in this project. 
+Do not use your AI agents on your contributions either.** 
 
 
 ## How to provide translations
