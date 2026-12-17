@@ -60,13 +60,12 @@
 
 ## AI policy
 
-My professional background is in the development of safety-critical embedded systems 
-(to be specific: in accordance with the former EN 50128 standard). 
+My professional background is in the development of safety-critical embedded systems. 
 My open-source projects, of course, do not fall into this category and are primarily 
 driven by the sheer joy of creating them. 
 Nevertheless, I cannot free myself from certain deep-seated convictions, 
 such as the belief that released software must be reliable 
-and that design decisions must be made competently and with careful consideration
+and that any design decision must be made competently and with careful consideration
 by a responsible person. 
 For this reason, my FOSS projects are not intended to be a playground for "vibe coders"
 and users of generative or agentic AI.
