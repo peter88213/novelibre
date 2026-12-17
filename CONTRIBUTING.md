@@ -67,6 +67,7 @@ Nevertheless, I cannot free myself from certain deep-seated convictions,
 such as the belief that released software must be reliable 
 and that any design decision must be made competently and with careful consideration
 by a responsible person. 
+In any case, software code should be developed in a way that is transparent and reproducible.
 For this reason, my FOSS projects are not intended to be a playground for "vibe coders"
 and users of generative or agentic AI.
 **No AI automation or agentic tools are used anywhere in this project. 
