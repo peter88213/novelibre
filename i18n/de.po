@@ -3,9 +3,9 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: 5.69.0\n"
+"Project-Id-Version: 5.69.1\n"
 "POT-Creation-Date: 2025-11-14 18:55:34\n"
-"PO-Revision-Date: 2026-11-29 15:35:50\n"
+"PO-Revision-Date: 2026-12-20 12:42:29\n"
 "Last-Translator: Peter Triesberger\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
@@ -1705,9 +1705,6 @@ msgstr "und"
 msgid "at age"
 msgstr "mit"
 
-msgid "backup-options"
-msgstr "sicherungseinstellungen"
-
 msgid "by"
 msgstr "von"
 
@@ -1755,12 +1752,6 @@ msgstr "novelibre XML-Datendateien"
 
 msgid "novelibre project"
 msgstr "novelibre-Projekt"
-
-msgid "options"
-msgstr "Optionen"
-
-msgid "plugin-manager"
-msgstr "plugin-manager"
 
 msgid "tag"
 msgstr "Schlagwort"
