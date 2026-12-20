@@ -3,8 +3,8 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: 5.69.1\n"
-"POT-Creation-Date: 2026-12-20 12:42:29\n"
+"Project-Id-Version: 5.70.0\n"
+"POT-Creation-Date: 2026-12-20 12:56:33\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: LANGUAGE\n"

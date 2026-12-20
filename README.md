@@ -36,7 +36,7 @@ For more information, see the [novelibre home page](https://peter88213.github.io
 
 #### Default: Executable Python zip archive
 
-Download the latest release [novelibre_v5.69.1.pyz](https://github.com/peter88213/novelibre/raw/main/dist/novelibre_v5.69.1.pyz) (310 KB)
+Download the latest release [novelibre_v5.70.0.pyz](https://github.com/peter88213/novelibre/raw/main/dist/novelibre_v5.70.0.pyz) (310 KB)
 
 > **Important**
 >
@@ -53,7 +53,7 @@ Download the latest release [novelibre_v5.69.1.pyz](https://github.com/peter8821
 #### Alternative: Zip file
 
 The package is also available in zip format: 
-[novelibre_v5.69.1.zip](https://github.com/peter88213/novelibre/raw/main/dist/novelibre_v5.69.1.zip) (311 KB)
+[novelibre_v5.70.0.zip](https://github.com/peter88213/novelibre/raw/main/dist/novelibre_v5.70.0.zip) (311 KB)
 
 
 ### Strongly recommended

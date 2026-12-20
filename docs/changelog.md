@@ -10,6 +10,11 @@ See the [GitHub "Features" project](https://github.com/users/peter88213/projects
 
 ---
 
+### Version 5.70.0
+
+- Refactor: Moved the controller's bind_events() method to a mixin class.
+
+
 ### Version 5.69.1
 
 - Updated help links.
