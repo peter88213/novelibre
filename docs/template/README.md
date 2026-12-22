@@ -65,7 +65,7 @@ The package is also available in zip format:
 
 ### Translations
 
-- ![German](docs/img/germany.png) German translations are included. 
+- ![German](docs/img/germany.png) A German localization is included. 
 - [![Italian](docs/img/italy.png) Italian language package (to be completed)](https://github.com/peter88213/nv_it)
 - [![French](docs/img/france.png) French language package (to be completed)](https://github.com/peter88213/nv_fr)
 - [![Spanish](docs/img/spain.png) Spanish language package (to be completed)](https://github.com/peter88213/nv_es)
