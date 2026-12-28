@@ -8,7 +8,7 @@ from nvlib.gui.menus.nv_menu import NvMenu
 
 
 class NvContextMenu(NvMenu):
-    """A popup menu that closes under Linux when losing the focus."""
+    """A pop-up menu that closes under Linux when losing the focus."""
 
     def __init__(self):
         super().__init__()
