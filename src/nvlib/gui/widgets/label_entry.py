@@ -16,13 +16,18 @@ class LabelEntry(ttk.Frame):
     """
 
     def __init__(self, parent, text, textvariable, command, lblWidth=10):
+
+        def apply(event):
+            command()
+
         super().__init__(parent)
         self.pack(fill='x')
         self._label = ttk.Label(self, text=text, anchor='w', width=lblWidth)
         self._label.pack(side='left')
         self.entry = ttk.Entry(self, textvariable=textvariable)
         self.entry.pack(side='left', fill='x', expand=True)
-        self.entry.bind('<Return>', command)
+        self.entry.bind('<Return>', apply)
+        self.entry.bind('<FocusOut>', apply)
 
     def config(self, **kwargs):
         self.configure(**kwargs)
