@@ -65,10 +65,8 @@ class PlotLineView(ElementView):
         
         Extends the superclass method.
         """
-        if self.element is None:
-            return
-
-        self._change_property_short_name()
+        if self.element is not None:
+            self._change_property_short_name()
 
     def set_data(self, elementId):
         """Update the view with element's data.
@@ -90,6 +88,10 @@ class PlotLineView(ElementView):
             self._nrSectionsView['text'] = f'{_("Number of sections")}: {i}'
 
     def _change_property_short_name(self, event=None):
+        if self.element is None:
+            raise UserWarning
+            return
+
         self.element.shortName = self._shortNameVar.get()
 
     def _create_frames(self):

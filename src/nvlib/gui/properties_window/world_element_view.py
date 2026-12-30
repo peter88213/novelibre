@@ -67,12 +67,10 @@ class WorldElementView(ElementView):
         
         Extends the superclass method.
         """
-        if self.element is None:
-            return
-
-        super().apply_changes()
-        self._change_property_aka()
-        self._change_property_tags()
+        if self.element is not None:
+            super().apply_changes()
+            self._change_property_aka()
+            self._change_property_tags()
 
     def set_data(self, elementId):
         """Update the widgets with element's data.
@@ -88,9 +86,17 @@ class WorldElementView(ElementView):
         self._tagsVar.set(list_to_string(self.element.tags))
 
     def _change_property_aka(self, event=None):
+        if self.element is None:
+            raise UserWarning
+            return
+
         self.element.aka = self._akaVar.get()
 
     def _change_property_tags(self, event=None):
+        if self.element is None:
+            raise UserWarning
+            return
+
         self.element.tags = string_to_list(self._tagsVar.get())
 
     def _create_frames(self):
