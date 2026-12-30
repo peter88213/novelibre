@@ -39,18 +39,24 @@ class CharacterView(WorldElementView):
         inputWidgets = []
 
         #--- 'Full name' entry.
+        def change_property_full_name():
+            self.element.fullName = self._fullNameVar.get()
+
         self._fullNameVar = MyStringVar()
         self._fullNameEntry = LabelEntry(
             self._fullNameFrame,
             text=_('Full name'),
             textvariable=self._fullNameVar,
-            command=self.apply_changes,
+            command=change_property_full_name,
             lblWidth=self._LABEL_WIDTH,
         )
         self._fullNameEntry.pack(anchor='w', pady=2)
         inputWidgets.append(self._fullNameEntry)
 
         #--- Character status checkbox.
+        def change_property_is_major():
+            self.element.isMajor = self._isMajorVar.get()
+
         self._isMajorVar = tk.BooleanVar()
         self._isMajorCheckbox = ttk.Checkbutton(
             self._elementInfoWindow,
@@ -58,7 +64,7 @@ class CharacterView(WorldElementView):
             variable=self._isMajorVar,
             onvalue=True,
             offvalue=False,
-            command=self.apply_changes,
+            command=change_property_is_major,
         )
         self._isMajorCheckbox.pack(anchor='w')
         inputWidgets.append(self._isMajorCheckbox)
@@ -179,12 +185,6 @@ class CharacterView(WorldElementView):
             return
 
         super().apply_changes()
-
-        #--- "Full name" entry.
-        self.element.fullName = self._fullNameVar.get()
-
-        #--- Character status checkbox.
-        self.element.isMajor = self._isMajorVar.get()
 
         #--- Birth and death date entries.
         birthDateStr = self._birthDateVar.get()
