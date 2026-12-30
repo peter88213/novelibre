@@ -27,6 +27,12 @@ class ChapterView(ElementView):
         super().__init__(parent, model, view, controller)
 
         #--- 'Unused' checkbox.
+        def change_type_via_controller():
+            if self._isUnusedVar.get():
+                self._ctrl.set_type_unused(elemIds=[self.elementId])
+            else:
+                self._ctrl.set_type_normal(elemIds=[self.elementId])
+
         self._isUnusedVar = tk.BooleanVar()
         self._isUnusedCheckbox = ttk.Checkbutton(
             self._elementInfoWindow,
@@ -34,19 +40,22 @@ class ChapterView(ElementView):
             variable=self._isUnusedVar,
             onvalue=True,
             offvalue=False,
-            command=self._change_unused,
+            command=change_type_via_controller,
         )
         self._isUnusedCheckbox.pack(anchor='w')
         self.inputWidgets.append(self._isUnusedCheckbox)
 
         #--- 'Do not auto-number...' checkbox.
+        def change_property_no_number():
+            self.element.noNumber = self._noNumberVar.get()
+
         self._noNumberVar = tk.BooleanVar()
         self._noNumberCheckbox = ttk.Checkbutton(
             self._elementInfoWindow,
             variable=self._noNumberVar,
             onvalue=True,
             offvalue=False,
-            command=self._change_property_no_number,
+            command=change_property_no_number,
         )
         self._noNumberCheckbox.pack(anchor='w')
         self.inputWidgets.append(self._noNumberCheckbox)
@@ -57,6 +66,9 @@ class ChapterView(ElementView):
         ).pack(fill='x')
 
         #--- 'Has epigraph' checkbox.
+        def change_property_has_epigraph():
+            self.element.hasEpigraph = self._hasEpigraphVar.get()
+
         self._hasEpigraphVar = tk.BooleanVar()
         self._hasEpigraphCheckbox = ttk.Checkbutton(
             self._elementInfoWindow,
@@ -64,7 +76,7 @@ class ChapterView(ElementView):
             variable=self._hasEpigraphVar,
             onvalue=True,
             offvalue=False,
-            command=self._change_property_has_epigraph,
+            command=change_property_has_epigraph,
         )
         self._hasEpigraphCheckbox.pack(anchor='w')
         self.inputWidgets.append(self._hasEpigraphCheckbox)
@@ -110,18 +122,6 @@ class ChapterView(ElementView):
 
         #--- "Has epigraph" checkbox.
         self._hasEpigraphVar.set(self.element.hasEpigraph)
-
-    def _change_property_no_number(self):
-        self.element.noNumber = self._noNumberVar.get()
-
-    def _change_property_has_epigraph(self):
-        self.element.hasEpigraph = self._hasEpigraphVar.get()
-
-    def _change_unused(self):
-        if self._isUnusedVar.get():
-            self._ctrl.set_type_unused(elemIds=[self.elementId])
-        else:
-            self._ctrl.set_type_normal(elemIds=[self.elementId])
 
     def _create_frames(self):
         # Template method for creating the frames in the right pane.
