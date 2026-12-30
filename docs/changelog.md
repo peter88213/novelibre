@@ -10,6 +10,11 @@ See the [GitHub "Features" project](https://github.com/users/peter88213/projects
 
 ---
 
+### Version 5.70.2
+
+- Bugfix: Taking the focus from widgets in folding frames when hiding.
+
+
 ### Version 5.70.1
 
 - Fixed a regression from version 5.68.2 where making a chapter unused via
