@@ -31,5 +31,6 @@ class FoldingFrame(ttk.Frame):
     def hide(self, event=None):
         """Collapse the frame."""
         self._toggleButton['text'] = f'{self._PREFIX_HIDE}{self.buttonText}'
+        self.focus()
         self.pack_forget()
 
