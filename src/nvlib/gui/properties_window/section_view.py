@@ -385,6 +385,15 @@ class SectionView(ElementView):
         self._vpIdList = []
 
         #--- 'Unused' checkbox.
+        def change_type_via_controller():
+            if self._isUnusedVar.get():
+                self._ctrl.set_type_unused(elemIds=[self.elementId])
+            elif self.element.scType > 0:
+                self._ctrl.set_type_normal(elemIds=[self.elementId])
+            if self.element.scType > 0:
+                self._isUnusedVar.set(True)
+                # adjustment for section in an unused chapter
+
         self._isUnusedVar = tk.BooleanVar()
         self._isUnusedCheckbox = ttk.Checkbutton(
             self._sectionExtraFrame,
@@ -392,7 +401,7 @@ class SectionView(ElementView):
             variable=self._isUnusedVar,
             onvalue=True,
             offvalue=False,
-            command=self._change_unused,
+            command=change_type_via_controller,
         )
         self._isUnusedCheckbox.pack(anchor='w')
         inputWidgets.append(self._isUnusedCheckbox)
@@ -1646,15 +1655,6 @@ class SectionView(ElementView):
                 plotlineSections.append(self.elementId)
                 self._mdl.novel.plotLines[plId].sections = plotlineSections
         self._ui.tv.restore_branch_status()
-
-    def _change_unused(self):
-        if self._isUnusedVar.get():
-            self._ctrl.set_type_unused(elemIds=[self.elementId])
-        elif self.element.scType > 0:
-            self._ctrl.set_type_normal(elemIds=[self.elementId])
-        if self.element.scType > 0:
-            self._isUnusedVar.set(True)
-            # adjustment for section in an unused chapter
 
     def _configure_character_buttons(self, event=None):
         if (
