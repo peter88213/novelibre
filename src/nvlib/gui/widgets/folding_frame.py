@@ -37,4 +37,3 @@ class FoldingFrame(ttk.Frame):
             # taking the focus away from the hidden widgets,
             # which may also trigger the procedures for applying changes
             self.pack_forget()
-

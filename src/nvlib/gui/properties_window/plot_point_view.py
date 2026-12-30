@@ -240,11 +240,6 @@ class PlotPointView(ElementView):
 
     def _toggle_notes_frame(self, event=None):
         # Hide/show the 'Plot line notes' frame.
-        if prefs['show_plotline_notes']:
-            self._notesFrame.hide()
-            prefs['show_plotline_notes'] = False
-        else:
-            self._notesFrame.show()
-            prefs['show_plotline_notes'] = True
-        self._toggle_folding_frame()
+        prefs['show_plotline_notes'] = not prefs['show_plotline_notes']
+        self.configure_display()
 

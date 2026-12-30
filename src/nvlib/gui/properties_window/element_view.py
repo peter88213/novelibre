@@ -419,19 +419,9 @@ class ElementView(BlankView):
             colors=('#b03060', '#ffffff')
         )
 
-    def _toggle_folding_frame(self):
-        if not self._ctrl.isLocked:
-            self.apply_changes()
-        self.configure_display()
-
     def _toggle_links_window(self, event=None):
         # Hide/show the "links" window
         # Callback procedure for the FoldingFrame's button.
-        if prefs[self._prefsShowLinks]:
-            self.linksWindow.hide()
-            prefs[self._prefsShowLinks] = False
-        else:
-            self.linksWindow.show()
-            prefs[self._prefsShowLinks] = True
-        self._toggle_folding_frame()
+        prefs[self._prefsShowLinks] = not prefs[self._prefsShowLinks]
+        self.configure_display()
 
