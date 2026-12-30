@@ -36,7 +36,6 @@ class CharacterView(WorldElementView):
         Extends the superclass constructor.
         """
         super().__init__(parent, model, view, controller)
-        inputWidgets = []
 
         #--- 'Full name' entry.
         def change_property_full_name():
@@ -51,7 +50,7 @@ class CharacterView(WorldElementView):
             lblWidth=self._LABEL_WIDTH,
         )
         self._fullNameEntry.pack(anchor='w', pady=2)
-        inputWidgets.append(self._fullNameEntry)
+        self.inputWidgets.append(self._fullNameEntry)
 
         #--- Character status checkbox.
         def change_property_is_major():
@@ -67,7 +66,7 @@ class CharacterView(WorldElementView):
             command=change_property_is_major,
         )
         self._isMajorCheckbox.pack(anchor='w')
-        inputWidgets.append(self._isMajorCheckbox)
+        self.inputWidgets.append(self._isMajorCheckbox)
 
         ttk.Separator(
             self._elementInfoWindow,
@@ -80,22 +79,22 @@ class CharacterView(WorldElementView):
             self._elementInfoWindow,
             text=_('Birth date'),
             textvariable=self._birthDateVar,
-            command=self.apply_changes,
+            command=self._change_property_birth_date,
             lblWidth=self._LABEL_WIDTH,
         )
         self._birthDateEntry.pack(anchor='w', pady=2)
-        inputWidgets.append(self._birthDateEntry)
+        self.inputWidgets.append(self._birthDateEntry)
 
         self._deathDateVar = MyStringVar()
         self._deathDateEntry = LabelEntry(
             self._elementInfoWindow,
             text=_('Death date'),
             textvariable=self._deathDateVar,
-            command=self.apply_changes,
+            command=self._change_property_death_date,
             lblWidth=self._LABEL_WIDTH,
         )
         self._deathDateEntry.pack(anchor='w', pady=2)
-        inputWidgets.append(self._deathDateEntry)
+        self.inputWidgets.append(self._deathDateEntry)
 
         ttk.Separator(
             self._elementInfoWindow,
@@ -178,10 +177,6 @@ class CharacterView(WorldElementView):
         )
         self.inputWidgets.append(self._crField2Box)
 
-        for widget in inputWidgets:
-            widget.bind('<FocusOut>', self.apply_changes)
-            self.inputWidgets.append(widget)
-
         self._prefsShowLinks = 'show_cr_links'
 
     def apply_changes(self, event=None):
@@ -189,49 +184,12 @@ class CharacterView(WorldElementView):
         
         Extends the superclass method.
         """
-        if self.element is None:
-            return
-
-        super().apply_changes()
-        self._change_property_cr_field1_box()
-        self._change_property_cr_field2_box()
-
-        #--- Birth and death date entries.
-        birthDateStr = self._birthDateVar.get()
-        if not birthDateStr:
-            self.element.birthDate = None
-        elif birthDateStr != self.element.birthDate:
-            try:
-                PyCalendar.verified_date(birthDateStr)
-            except:
-                self._birthDateVar.set(self.element.birthDate)
-                self._ui.show_error(
-                    message=_('Input rejected'),
-                    detail=(
-                        f'{_("Wrong date")}: "{birthDateStr}"\n'
-                        f'{_("Required")}: {PyCalendar.DATE_FORMAT}'
-                    )
-                )
-            else:
-                self.element.birthDate = birthDateStr
-
-        deathDateStr = self._deathDateVar.get()
-        if not deathDateStr:
-            self.element.deathDate = None
-        elif deathDateStr != self.element.deathDate:
-            try:
-                PyCalendar.verified_date(deathDateStr)
-            except:
-                self._deathDateVar.set(self.element.deathDate)
-                self._ui.show_error(
-                    message=_('Input rejected'),
-                    detail=(
-                        f'{_("Wrong date")}: "{deathDateStr}"\n'
-                        f'{_("Required")}: {PyCalendar.DATE_FORMAT}'
-                    )
-                )
-            else:
-                self.element.deathDate = deathDateStr
+        if self.element is not None:
+            super().apply_changes()
+            self._change_property_cr_field1_box()
+            self._change_property_cr_field2_box()
+            self._change_property_birth_date()
+            self._change_property_death_date()
 
     def configure_display(self):
         """Expand or collapse the property frames."""
@@ -291,11 +249,65 @@ class CharacterView(WorldElementView):
         #--- Character field 2 entry.
         self._crField2Box.set_text(self.element.goals)
 
+    def _change_property_birth_date(self, event=None):
+        if self.element is None:
+            raise UserWarning
+            return
+
+        birthDateStr = self._birthDateVar.get()
+        if not birthDateStr:
+            self.element.birthDate = None
+        elif birthDateStr != self.element.birthDate:
+            try:
+                PyCalendar.verified_date(birthDateStr)
+            except:
+                self._birthDateVar.set(self.element.birthDate)
+                self._ui.show_error(
+                    message=_('Input rejected'),
+                    detail=(
+                        f'{_("Wrong date")}: "{birthDateStr}"\n'
+                        f'{_("Required")}: {PyCalendar.DATE_FORMAT}'
+                    )
+                )
+            else:
+                self.element.birthDate = birthDateStr
+
+    def _change_property_death_date(self, event=None):
+        if self.element is None:
+            raise UserWarning
+            return
+
+        deathDateStr = self._deathDateVar.get()
+        if not deathDateStr:
+            self.element.deathDate = None
+        elif deathDateStr != self.element.deathDate:
+            try:
+                PyCalendar.verified_date(deathDateStr)
+            except:
+                self._deathDateVar.set(self.element.deathDate)
+                self._ui.show_error(
+                    message=_('Input rejected'),
+                    detail=(
+                        f'{_("Wrong date")}: "{deathDateStr}"\n'
+                        f'{_("Required")}: {PyCalendar.DATE_FORMAT}'
+                    )
+                )
+            else:
+                self.element.deathDate = deathDateStr
+
     def _change_property_cr_field1_box(self, event=None):
+        if self.element is None:
+            raise UserWarning
+            return
+
         if self._crField1Box.hasChanged:
             self.element.bio = self._crField1Box.get_text()
 
     def _change_property_cr_field2_box(self, event=None):
+        if self.element is None:
+            raise UserWarning
+            return
+
         if self._crField2Box.hasChanged:
             self.element.goals = self._crField2Box.get_text()
 

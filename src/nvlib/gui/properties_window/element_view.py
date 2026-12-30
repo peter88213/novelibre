@@ -94,11 +94,9 @@ class ElementView(BlankView):
         
         Extends the superclass method.
         """
-        if self.element is None:
-            return
-
-        self._change_property_notes()
-        self._change_property_title_and_desc()
+        if self.element is not None:
+            self._change_property_notes()
+            self._change_property_title_and_desc()
 
     def configure_display(self):
         """Expand or collapse the property frames."""
@@ -229,10 +227,18 @@ class ElementView(BlankView):
             self.linkCollection.disable_buttons()
 
     def _change_property_notes(self, event=None):
+        if self.element is None:
+            raise UserWarning
+            return
+
         if self.notesWindow.hasChanged:
             self.element.notes = self.notesWindow.get_text()
 
     def _change_property_title_and_desc(self, event=None):
+        if self.element is None:
+            raise UserWarning
+            return
+
         # Title entry.
         titleStr = self._indexCard.title.get()
         if titleStr:
