@@ -31,7 +31,6 @@ class PlotPointView(ElementView):
         Extends the superclass constructor.
         """
         super().__init__(parent, model, view, controller)
-        inputWidgets = []
 
         ttk.Separator(
             self._elementInfoWindow,
@@ -62,7 +61,7 @@ class PlotPointView(ElementView):
             command=self.pick_section,
         )
         self._assignSectionButton.pack(side='left', fill='x', expand=True)
-        inputWidgets.append(self._assignSectionButton)
+        self.inputWidgets.append(self._assignSectionButton)
 
         self._clearAssignmentButton = ttk.Button(
             buttonBar1,
@@ -70,7 +69,7 @@ class PlotPointView(ElementView):
             command=self.clear_assignment,
         )
         self._clearAssignmentButton.pack(side='left', fill='x', expand=True)
-        inputWidgets.append(self._clearAssignmentButton)
+        self.inputWidgets.append(self._clearAssignmentButton)
 
         ttk.Button(
             buttonBar1,
@@ -108,7 +107,7 @@ class PlotPointView(ElementView):
             command=self._submit_plotline_notes,
         )
         self._submitNotesButton.pack(fill='x', expand=True)
-        inputWidgets.append(self._submitNotesButton)
+        self.inputWidgets.append(self._submitNotesButton)
 
         self._adoptNotesButton = ttk.Button(
             buttonBar2,
@@ -116,10 +115,7 @@ class PlotPointView(ElementView):
             command=self._adopt_plotline_notes,
         )
         self._adoptNotesButton.pack(fill='x', expand=True)
-        inputWidgets.append(self._adoptNotesButton)
-
-        for widget in inputWidgets:
-            self.inputWidgets.append(widget)
+        self.inputWidgets.append(self._adoptNotesButton)
 
         self._prefsShowLinks = 'show_pp_links'
 

@@ -90,25 +90,15 @@ class ElementView(BlankView):
             self.element.links = links
 
     def apply_changes(self, event=None):
-        """Apply changes of element title, description, and notes."""
+        """Apply changes.
+        
+        Extends the superclass method.
+        """
         if self.element is None:
             return
 
-        # Title entry.
-        titleStr = self._indexCard.title.get()
-        if titleStr:
-            titleStr = titleStr.strip()
-        elif self.elementId != CH_ROOT:
-            titleStr = self.elementId
-        self.element.title = titleStr
-
-        # Description entry.
-        if self._indexCard.bodyBox.hasChanged:
-            self.element.desc = self._indexCard.bodyBox.get_text()
-
-        # Notes textbox (if any).
-        if hasattr(self.element, 'notes') and self.notesWindow.hasChanged:
-            self.element.notes = self.notesWindow.get_text()
+        self._change_property_notes()
+        self._change_property_title_and_desc()
 
     def configure_display(self):
         """Expand or collapse the property frames."""
@@ -238,6 +228,23 @@ class ElementView(BlankView):
         else:
             self.linkCollection.disable_buttons()
 
+    def _change_property_notes(self, event=None):
+        if self.notesWindow.hasChanged:
+            self.element.notes = self.notesWindow.get_text()
+
+    def _change_property_title_and_desc(self, event=None):
+        # Title entry.
+        titleStr = self._indexCard.title.get()
+        if titleStr:
+            titleStr = titleStr.strip()
+        elif self.elementId != CH_ROOT:
+            titleStr = self.elementId
+        self.element.title = titleStr
+
+        # Description entry.
+        if self._indexCard.bodyBox.hasChanged:
+            self.element.desc = self._indexCard.bodyBox.get_text()
+
     def _create_button_bar(self):
         # Create a button bar at the bottom.
         self._buttonBar = ttk.Frame(self)
@@ -275,8 +282,10 @@ class ElementView(BlankView):
 
     def _create_index_card(self):
         # Create an "index card" for element title and description.
+
         self._indexCard = IndexCard(
             self._propertiesFrame,
+            command=self._change_property_title_and_desc,
             bd=2,
             fg=prefs['color_text_fg'],
             bg=prefs['color_text_bg'],
@@ -284,9 +293,6 @@ class ElementView(BlankView):
         )
         self._indexCard.bodyBox['height'] = prefs['index_card_height']
         self._indexCard.pack(expand=False, fill='both')
-        self._indexCard.titleEntry.bind('<Return>', self.apply_changes)
-        self._indexCard.titleEntry.bind('<FocusOut>', self.apply_changes)
-        self._indexCard.bodyBox.bind('<FocusOut>', self.apply_changes)
 
     def _create_links_window(self):
         # "A folding frame with a "Links" listbox and control buttons.
@@ -327,6 +333,7 @@ class ElementView(BlankView):
 
     def _create_notes_window(self):
         # Create a text box for element notes.
+
         self.notesWindow = TextBox(
             self._propertiesFrame,
             wrap='word',
@@ -342,7 +349,7 @@ class ElementView(BlankView):
             insertbackground=prefs['color_notes_fg'],
         )
         self.notesWindow.pack(expand=True, fill='both')
-        self.notesWindow.bind('<FocusOut>', self.apply_changes)
+        self.notesWindow.bind('<FocusOut>', self._change_property_notes)
 
     def _end_picking_mode(self, event=None):
         if self._pickingMode:

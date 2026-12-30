@@ -40,7 +40,7 @@ class WorldElementView(ElementView):
             self._elementInfoWindow,
             text=_('AKA'),
             textvariable=self._akaVar,
-            command=self.apply_changes,
+            command=self._change_property_aka,
             lblWidth=self._LABEL_WIDTH,
         )
         self._akaEntry.pack(anchor='w', pady=2)
@@ -52,7 +52,7 @@ class WorldElementView(ElementView):
             self._elementInfoWindow,
             text=_('Tags'),
             textvariable=self._tagsVar,
-            command=self.apply_changes,
+            command=self._change_property_tags,
             lblWidth=self._LABEL_WIDTH,
         )
         self._tagsEntry.pack(anchor='w', pady=2)
@@ -63,17 +63,16 @@ class WorldElementView(ElementView):
             self.inputWidgets.append(widget)
 
     def apply_changes(self, event=None):
-        """Apply changes of element title, description and notes."""
+        """Apply changes.
+        
+        Extends the superclass method.
+        """
         if self.element is None:
             return
 
         super().apply_changes()
-
-        # 'AKA' entry.
-        self.element.aka = self._akaVar.get()
-
-        # 'Tags' entry.
-        self.element.tags = string_to_list(self._tagsVar.get())
+        self._change_property_aka()
+        self._change_property_tags()
 
     def set_data(self, elementId):
         """Update the widgets with element's data.
@@ -87,6 +86,12 @@ class WorldElementView(ElementView):
 
         # 'Tags' entry.
         self._tagsVar.set(list_to_string(self.element.tags))
+
+    def _change_property_aka(self, event=None):
+        self.element.aka = self._akaVar.get()
+
+    def _change_property_tags(self, event=None):
+        self.element.tags = string_to_list(self._tagsVar.get())
 
     def _create_frames(self):
         # Template method for creating the frames in the right pane.

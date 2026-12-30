@@ -132,7 +132,11 @@ class CharacterView(WorldElementView):
             insertbackground=prefs['color_text_fg'],
         )
         self._crField1Box.pack(fill='x')
-        inputWidgets.append(self._crField1Box)
+        self._crField1Box.bind(
+            '<FocusOut>',
+            self._change_property_cr_field1_box
+        )
+        self.inputWidgets.append(self._crField1Box)
 
         ttk.Separator(
             self._elementInfoWindow,
@@ -168,7 +172,11 @@ class CharacterView(WorldElementView):
             insertbackground=prefs['color_text_fg'],
         )
         self._crField2Box.pack(fill='x')
-        inputWidgets.append(self._crField2Box)
+        self._crField2Box.bind(
+            '<FocusOut>',
+            self._change_property_cr_field2_box
+        )
+        self.inputWidgets.append(self._crField2Box)
 
         for widget in inputWidgets:
             widget.bind('<FocusOut>', self.apply_changes)
@@ -185,6 +193,8 @@ class CharacterView(WorldElementView):
             return
 
         super().apply_changes()
+        self._change_property_cr_field1_box()
+        self._change_property_cr_field2_box()
 
         #--- Birth and death date entries.
         birthDateStr = self._birthDateVar.get()
@@ -222,14 +232,6 @@ class CharacterView(WorldElementView):
                 )
             else:
                 self.element.deathDate = deathDateStr
-
-        #--- Character field 1 entry.
-        if self._crField1Box.hasChanged:
-            self.element.bio = self._crField1Box.get_text()
-
-        #--- Character field 2 entry.
-        if self._crField2Box.hasChanged:
-            self.element.goals = self._crField2Box.get_text()
 
     def configure_display(self):
         """Expand or collapse the property frames."""
@@ -288,6 +290,14 @@ class CharacterView(WorldElementView):
 
         #--- Character field 2 entry.
         self._crField2Box.set_text(self.element.goals)
+
+    def _change_property_cr_field1_box(self, event=None):
+        if self._crField1Box.hasChanged:
+            self.element.bio = self._crField1Box.get_text()
+
+    def _change_property_cr_field2_box(self, event=None):
+        if self._crField2Box.hasChanged:
+            self.element.goals = self._crField2Box.get_text()
 
     def _create_frames(self):
         # Template method for creating the frames in the right pane.

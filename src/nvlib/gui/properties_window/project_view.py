@@ -595,8 +595,6 @@ class ProjectView(ElementView):
         if self.element is None:
             return
 
-        super().apply_changes()
-
         # Author
         authorName = self._authorNameVar.get()
         if authorName:
