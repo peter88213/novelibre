@@ -1721,41 +1721,21 @@ class SectionView(ElementView):
 
     def _toggle_date_time_frame(self, event=None):
         # Hide/show the 'Date/Time' frame.
-        if prefs['show_date_time']:
-            self._dateTimeFrame.hide()
-            prefs['show_date_time'] = False
-        else:
-            self._dateTimeFrame.show()
-            prefs['show_date_time'] = True
-        self._toggle_folding_frame()
+        prefs['show_date_time'] = not prefs['show_date_time']
+        self.configure_display()
 
     def _toggle_plot_frame(self, event=None):
         # Hide/show the 'Plot' frame.
-        if prefs['show_plot']:
-            self._plotFrame.hide()
-            prefs['show_plot'] = False
-        else:
-            self._plotFrame.show()
-            prefs['show_plot'] = True
-        self._toggle_folding_frame()
+        prefs['show_plot'] = not prefs['show_plot']
+        self.configure_display()
 
     def _toggle_relation_frame(self, event=None):
         # Hide/show the 'Relationships' frame.
-        if prefs['show_relationships']:
-            self._relationFrame.hide()
-            prefs['show_relationships'] = False
-        else:
-            self._relationFrame.show()
-            prefs['show_relationships'] = True
-        self._toggle_folding_frame()
+        prefs['show_relationships'] = not prefs['show_relationships']
+        self.configure_display()
 
     def _toggle_scene_frame(self, event=None):
         # Hide/show the 'Scene' frame.
-        if prefs['show_scene']:
-            self._sceneFrame.hide()
-            prefs['show_scene'] = False
-        else:
-            self._sceneFrame.show()
-            prefs['show_scene'] = True
-        self._toggle_folding_frame()
+        prefs['show_scene'] = not prefs['show_scene']
+        self.configure_display()
 

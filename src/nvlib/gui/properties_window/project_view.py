@@ -1007,55 +1007,30 @@ class ProjectView(ElementView):
     def _toggle_language_frame(self, event=None):
         # Hide/show the "Document language" frame.
         # Callback procedure for the FoldingFrame's button.
-        if prefs['show_language_settings']:
-            self._languageFrame.hide()
-            prefs['show_language_settings'] = False
-        else:
-            self._languageFrame.show()
-            prefs['show_language_settings'] = True
-        self._toggle_folding_frame()
+        prefs['show_language_settings'] = not prefs['show_language_settings']
+        self.configure_display()
 
     def _toggle_narrative_time_frame(self, event=None):
         # Hide/show the "Story time" frame.
         # Callback procedure for the FoldingFrame's button.
-        if prefs['show_narrative_time']:
-            self._narrativeTimeFrame.hide()
-            prefs['show_narrative_time'] = False
-        else:
-            self._narrativeTimeFrame.show()
-            prefs['show_narrative_time'] = True
-        self._toggle_folding_frame()
+        prefs['show_narrative_time'] = not prefs['show_narrative_time']
+        self.configure_display()
 
     def _toggle_numbering_frame(self, event=None):
         # Hide/show the "Auto numbering" frame.
         # Callback procedure for the FoldingFrame's button.
-        if prefs['show_auto_numbering']:
-            self._numberingFrame.hide()
-            prefs['show_auto_numbering'] = False
-        else:
-            self._numberingFrame.show()
-            prefs['show_auto_numbering'] = True
-        self._toggle_folding_frame()
+        prefs['show_auto_numbering'] = not prefs['show_auto_numbering']
+        self.configure_display()
 
     def _toggle_progress_frame(self, event=None):
         # Hide/show the "Writing progress" frame.
         # Callback procedure for the FoldingFrame's button.
-        if prefs['show_writing_progress']:
-            self._progressFrame.hide()
-            prefs['show_writing_progress'] = False
-        else:
-            self._progressFrame.show()
-            prefs['show_writing_progress'] = True
-        self._toggle_folding_frame()
+        prefs['show_writing_progress'] = not prefs['show_writing_progress']
+        self.configure_display()
 
     def _toggle_field_names_frame(self, event=None):
         # Hide/show the "Field names" frame.
         # Callback procedure for the FoldingFrame's button.
-        if prefs['show_renamings']:
-            self._fieldNamesFame.hide()
-            prefs['show_renamings'] = False
-        else:
-            self._fieldNamesFame.show()
-            prefs['show_renamings'] = True
-        self._toggle_folding_frame()
+        prefs['show_renamings'] = not prefs['show_renamings']
+        self.configure_display()
 

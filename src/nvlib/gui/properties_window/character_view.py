@@ -323,21 +323,11 @@ class CharacterView(WorldElementView):
 
     def _toggle_crField1_window(self, event=None):
         # Hide/show the 'Character field 1' textbox.
-        if prefs['show_cr_field_1']:
-            self._crField1Frame.hide()
-            prefs['show_cr_field_1'] = False
-        else:
-            self._crField1Frame.show()
-            prefs['show_cr_field_1'] = True
-        self._toggle_folding_frame()
+        prefs['show_cr_field_1'] = not prefs['show_cr_field_1']
+        self.configure_display()
 
     def _toggle_crField2_window(self, event=None):
         # Hide/show the 'Character field 2' textbox.
-        if prefs['show_cr_field_2']:
-            self._crField2Frame.hide()
-            prefs['show_cr_field_2'] = False
-        else:
-            self._crField2Frame.show()
-            prefs['show_cr_field_2'] = True
-        self._toggle_folding_frame()
+        prefs['show_cr_field_2'] = not prefs['show_cr_field_2']
+        self.configure_display()
 
