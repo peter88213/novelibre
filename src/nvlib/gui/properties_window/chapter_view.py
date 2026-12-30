@@ -25,7 +25,6 @@ class ChapterView(ElementView):
         Extends the superclass constructor.
         """
         super().__init__(parent, model, view, controller)
-        inputWidgets = []
 
         #--- 'Unused' checkbox.
         self._isUnusedVar = tk.BooleanVar()
@@ -38,7 +37,7 @@ class ChapterView(ElementView):
             command=self._change_unused,
         )
         self._isUnusedCheckbox.pack(anchor='w')
-        inputWidgets.append(self._isUnusedCheckbox)
+        self.inputWidgets.append(self._isUnusedCheckbox)
 
         #--- 'Do not auto-number...' checkbox.
         self._noNumberVar = tk.BooleanVar()
@@ -47,10 +46,10 @@ class ChapterView(ElementView):
             variable=self._noNumberVar,
             onvalue=True,
             offvalue=False,
-            command=self.apply_changes,
+            command=self._change_property_no_number,
         )
         self._noNumberCheckbox.pack(anchor='w')
-        inputWidgets.append(self._noNumberCheckbox)
+        self.inputWidgets.append(self._noNumberCheckbox)
 
         ttk.Separator(
             self._elementInfoWindow,
@@ -65,14 +64,10 @@ class ChapterView(ElementView):
             variable=self._hasEpigraphVar,
             onvalue=True,
             offvalue=False,
-            command=self.apply_changes,
+            command=self._change_property_has_epigraph,
         )
         self._hasEpigraphCheckbox.pack(anchor='w')
-        inputWidgets.append(self._hasEpigraphCheckbox)
-
-        for widget in inputWidgets:
-            widget.bind('<FocusOut>', self.apply_changes)
-            self.inputWidgets.append(widget)
+        self.inputWidgets.append(self._hasEpigraphCheckbox)
 
         self._prefsShowLinks = 'show_ch_links'
 
@@ -88,12 +83,6 @@ class ChapterView(ElementView):
             return
 
         super().apply_changes()
-
-        #--- "Do not auto-number..." checkbox.
-        self.element.noNumber = self._noNumberVar.get()
-
-        #--- "Has epigraph" checkbox.
-        self.element.hasEpigraph = self._hasEpigraphVar.get()
 
     def set_data(self, elementId):
         """Update the view with element's data.
@@ -121,6 +110,12 @@ class ChapterView(ElementView):
 
         #--- "Has epigraph" checkbox.
         self._hasEpigraphVar.set(self.element.hasEpigraph)
+
+    def _change_property_no_number(self):
+        self.element.noNumber = self._noNumberVar.get()
+
+    def _change_property_has_epigraph(self):
+        self.element.hasEpigraph = self._hasEpigraphVar.get()
 
     def _change_unused(self):
         if self._isUnusedVar.get():
