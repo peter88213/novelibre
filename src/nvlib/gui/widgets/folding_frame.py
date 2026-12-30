@@ -26,11 +26,15 @@ class FoldingFrame(ttk.Frame):
     def show(self, event=None):
         """Expand the frame."""
         self._toggleButton['text'] = f'{self._PREFIX_SHOW}{self.buttonText}'
-        self.pack(after=self.titleBar, fill='x', pady=5)
+        if not self.winfo_manager():
+            self.pack(after=self.titleBar, fill='x', pady=5)
 
     def hide(self, event=None):
         """Collapse the frame."""
         self._toggleButton['text'] = f'{self._PREFIX_HIDE}{self.buttonText}'
-        self.focus()
-        self.pack_forget()
+        if self.winfo_manager():
+            self.focus()
+            # taking the focus away from the hidden widgets,
+            # which may also trigger the procedures for applying changes
+            self.pack_forget()
 
