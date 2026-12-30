@@ -124,9 +124,9 @@ class ChapterView(ElementView):
 
     def _change_unused(self):
         if self._isUnusedVar.get():
-            self._ctrl.set_type_unused()
+            self._ctrl.set_type_unused(elemIds=[self.elementId])
         else:
-            self._ctrl.set_type_normal()
+            self._ctrl.set_type_normal(elemIds=[self.elementId])
 
     def _create_frames(self):
         # Template method for creating the frames in the right pane.

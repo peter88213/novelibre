@@ -1649,9 +1649,9 @@ class SectionView(ElementView):
 
     def _change_unused(self):
         if self._isUnusedVar.get():
-            self._ctrl.set_type_unused(self.element)
+            self._ctrl.set_type_unused(elemIds=[self.elementId])
         elif self.element.scType > 0:
-            self._ctrl.set_type_normal(self.element)
+            self._ctrl.set_type_normal(elemIds=[self.elementId])
         if self.element.scType > 0:
             self._isUnusedVar.set(True)
             # adjustment for section in an unused chapter

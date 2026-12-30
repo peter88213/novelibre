@@ -731,13 +731,13 @@ class Commands:
         if not self.check_lock():
             self.elementManager.set_completion_status(5)
 
-    def set_type_normal(self, event=None):
+    def set_type_normal(self, event=None, elemIds=None):
         if not self.check_lock():
-            self.elementManager.set_type(0)
+            self.elementManager.set_type(0, elemIds=elemIds)
 
-    def set_type_unused(self, event=None):
+    def set_type_unused(self, event=None, elemIds=None):
         if not self.check_lock():
-            self.elementManager.set_type(1)
+            self.elementManager.set_type(1, elemIds=elemIds)
 
     def set_viewpoint(self, event=None):
         if not self.check_lock():
