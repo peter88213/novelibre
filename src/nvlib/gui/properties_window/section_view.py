@@ -55,12 +55,15 @@ class SectionView(ElementView):
         inputWidgets = []
 
         #--- 'Tags' entry.
+        def change_property_tags():
+            self.element.tags = string_to_list(self._tagsVar.get())
+
         self._tagsVar = MyStringVar()
         self._tagsEntry = LabelEntry(
             self._elementInfoWindow,
             text=_('Tags'),
             textvariable=self._tagsVar,
-            command=self.apply_changes,
+            command=change_property_tags,
             lblWidth=self._LABEL_WIDTH,
         )
         self._tagsEntry.pack(anchor='w', pady=2)
@@ -639,12 +642,7 @@ class SectionView(ElementView):
         if self.element is None:
             return
 
-        super().apply_changes()
-
         #--- Section start.
-
-        # 'Tags' entry.
-        self.element.tags = string_to_list(self._tagsVar.get())
 
         # Date and time are checked separately.
         # If an invalid date is entered, the old value is kept.

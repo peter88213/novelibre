@@ -46,16 +46,13 @@ class ChapterView(ElementView):
         self.inputWidgets.append(self._isUnusedCheckbox)
 
         #--- 'Do not auto-number...' checkbox.
-        def change_property_no_number():
-            self.element.noNumber = self._noNumberVar.get()
-
         self._noNumberVar = tk.BooleanVar()
         self._noNumberCheckbox = ttk.Checkbutton(
             self._elementInfoWindow,
             variable=self._noNumberVar,
             onvalue=True,
             offvalue=False,
-            command=change_property_no_number,
+            command=self._change_property_no_number,
         )
         self._noNumberCheckbox.pack(anchor='w')
         self.inputWidgets.append(self._noNumberCheckbox)
@@ -66,9 +63,6 @@ class ChapterView(ElementView):
         ).pack(fill='x')
 
         #--- 'Has epigraph' checkbox.
-        def change_property_has_epigraph():
-            self.element.hasEpigraph = self._hasEpigraphVar.get()
-
         self._hasEpigraphVar = tk.BooleanVar()
         self._hasEpigraphCheckbox = ttk.Checkbutton(
             self._elementInfoWindow,
@@ -76,25 +70,12 @@ class ChapterView(ElementView):
             variable=self._hasEpigraphVar,
             onvalue=True,
             offvalue=False,
-            command=change_property_has_epigraph,
+            command=self._change_property_has_epigraph,
         )
         self._hasEpigraphCheckbox.pack(anchor='w')
         self.inputWidgets.append(self._hasEpigraphCheckbox)
 
         self._prefsShowLinks = 'show_ch_links'
-
-    def apply_changes(self, event=None):
-        """Apply changes.
-        
-        Extends the superclass method.
-        """
-        if self.element is None:
-            return
-
-        if self.element.isTrash:
-            return
-
-        super().apply_changes()
 
     def set_data(self, elementId):
         """Update the view with element's data.
@@ -122,6 +103,12 @@ class ChapterView(ElementView):
 
         #--- "Has epigraph" checkbox.
         self._hasEpigraphVar.set(self.element.hasEpigraph)
+
+    def _change_property_has_epigraph(self, event=None):
+        self.element.hasEpigraph = self._hasEpigraphVar.get()
+
+    def _change_property_no_number(self, event=None):
+        self.element.noNumber = self._noNumberVar.get()
 
     def _create_frames(self):
         # Template method for creating the frames in the right pane.

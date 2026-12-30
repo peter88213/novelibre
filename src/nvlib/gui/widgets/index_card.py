@@ -27,10 +27,15 @@ class IndexCard(tk.Frame):
             fg='#000000',
             bg='#ffffff',
             scrollbar=True,
+            command=None,
             **kw
     ):
         super().__init__(master=master, cnf=cnf, **kw)
         self._bgColor = bg
+
+        def apply(event):
+            if command is not None:
+                command()
 
         # Title label.
         titleFrame = tk.Frame(
@@ -68,6 +73,8 @@ class IndexCard(tk.Frame):
             fill='x',
             expand=True,
         )
+        self.titleEntry.bind('<Return>', apply)
+        self.titleEntry.bind('<FocusOut>', apply)
 
         tk.Frame(self, bg='#ff0000', height=1, bd=0).pack(fill='x')
         tk.Frame(self, bg=bg, height=1, bd=0).pack(fill='x')
@@ -91,6 +98,7 @@ class IndexCard(tk.Frame):
             # spacing2=2,
         )
         self.bodyBox.pack(fill='both', expand=True)
+        self.bodyBox.bind('<FocusOut>', apply)
 
     def lock(self):
         """Inhibit element change."""

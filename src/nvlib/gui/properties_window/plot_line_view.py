@@ -30,7 +30,6 @@ class PlotLineView(ElementView):
         Extends the superclass constructor.
         """
         super().__init__(parent, model, view, controller)
-        inputWidgets = []
 
         # 'Short name' entry.
         self._shortNameVar = MyStringVar()
@@ -38,11 +37,11 @@ class PlotLineView(ElementView):
             self._elementInfoWindow,
             text=_('Short name'),
             textvariable=self._shortNameVar,
-            command=self.apply_changes,
+            command=self._change_property_short_name,
             lblWidth=self._LABEL_WIDTH,
         )
         self._shortNameEntry.pack(anchor='w')
-        inputWidgets.append(self._shortNameEntry)
+        self.inputWidgets.append(self._shortNameEntry)
 
         # Frame for plot line specific widgets.
         self._plotFrame = ttk.Frame(self._elementInfoWindow)
@@ -57,11 +56,7 @@ class PlotLineView(ElementView):
             command=self._remove_sections,
         )
         self._clearButton.pack(padx=1, pady=2)
-        inputWidgets.append(self._clearButton)
-
-        for widget in inputWidgets:
-            widget.bind('<FocusOut>', self.apply_changes)
-            self.inputWidgets.append(widget)
+        self.inputWidgets.append(self._clearButton)
 
         self._prefsShowLinks = 'show_pl_links'
 
@@ -73,10 +68,7 @@ class PlotLineView(ElementView):
         if self.element is None:
             return
 
-        super().apply_changes()
-
-        # 'Short name' entry.
-        self.element.shortName = self._shortNameVar.get()
+        self._change_property_short_name()
 
     def set_data(self, elementId):
         """Update the view with element's data.
@@ -96,6 +88,9 @@ class PlotLineView(ElementView):
                 if self._mdl.novel.sections[scId].scType == 0:
                     i += 1
             self._nrSectionsView['text'] = f'{_("Number of sections")}: {i}'
+
+    def _change_property_short_name(self, event=None):
+        self.element.shortName = self._shortNameVar.get()
 
     def _create_frames(self):
         # Template method for creating the frames in the right pane.
