@@ -10,6 +10,12 @@ See the [GitHub "Features" project](https://github.com/users/peter88213/projects
 
 ---
 
+### Version 5.70.3
+
+- Fixed a regression from version 5.70.2 where the folding frames may
+  steal the focus when being hidden.
+
+
 ### Version 5.70.2
 
 - Bugfix: Taking the focus from widgets in folding frames when hiding.
