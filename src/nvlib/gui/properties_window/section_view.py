@@ -392,7 +392,7 @@ class SectionView(ElementView):
             variable=self._isUnusedVar,
             onvalue=True,
             offvalue=False,
-            command=self.apply_changes,
+            command=self._change_unused,
         )
         self._isUnusedCheckbox.pack(anchor='w')
         inputWidgets.append(self._isUnusedCheckbox)
@@ -782,15 +782,6 @@ class SectionView(ElementView):
         if option >= 0:
             vpId = self._vpIdList[option]
             self.element.viewpoint = vpId
-
-        #--- 'Unused' checkbox.
-        if self._isUnusedVar.get():
-            self.element.scType = 1
-        elif self.element.scType > 0:
-            self.element.scType = 0
-        if self.element.scType > 0:
-            self._isUnusedVar.set(True)
-            # adjustment for section in an unused chapter
 
         #--- 'Append to previous section' checkbox.
         self.element.appendToPrev = self._appendToPrevVar.get()
@@ -1655,6 +1646,15 @@ class SectionView(ElementView):
                 plotlineSections.append(self.elementId)
                 self._mdl.novel.plotLines[plId].sections = plotlineSections
         self._ui.tv.restore_branch_status()
+
+    def _change_unused(self):
+        if self._isUnusedVar.get():
+            self._ctrl.set_type_unused(self.element)
+        elif self.element.scType > 0:
+            self._ctrl.set_type_normal(self.element)
+        if self.element.scType > 0:
+            self._isUnusedVar.set(True)
+            # adjustment for section in an unused chapter
 
     def _configure_character_buttons(self, event=None):
         if (

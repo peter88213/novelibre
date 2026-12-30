@@ -35,7 +35,7 @@ class ChapterView(ElementView):
             variable=self._isUnusedVar,
             onvalue=True,
             offvalue=False,
-            command=self.apply_changes,
+            command=self._change_unused,
         )
         self._isUnusedCheckbox.pack(anchor='w')
         inputWidgets.append(self._isUnusedCheckbox)
@@ -89,12 +89,6 @@ class ChapterView(ElementView):
 
         super().apply_changes()
 
-        #--- "Unused" checkbox.
-        if self._isUnusedVar.get():
-            self.element.chType = 1
-        else:
-            self.element.chType = 0
-
         #--- "Do not auto-number..." checkbox.
         self.element.noNumber = self._noNumberVar.get()
 
@@ -127,6 +121,12 @@ class ChapterView(ElementView):
 
         #--- "Has epigraph" checkbox.
         self._hasEpigraphVar.set(self.element.hasEpigraph)
+
+    def _change_unused(self):
+        if self._isUnusedVar.get():
+            self._ctrl.set_type_unused()
+        else:
+            self._ctrl.set_type_normal()
 
     def _create_frames(self):
         # Template method for creating the frames in the right pane.
