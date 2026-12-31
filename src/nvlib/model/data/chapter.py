@@ -34,6 +34,11 @@ class Chapter(BasicElementNotes):
         # 2 = Regular chapter level.
         return self._chLevel
 
+    def change_chLevel(self, newVal):
+        oldVal = self.chLevel
+        self.chLevel = newVal
+        return oldVal
+
     @chLevel.setter
     def chLevel(self, newVal):
         if newVal is not None:
@@ -47,6 +52,11 @@ class Chapter(BasicElementNotes):
         # 0 = Normal.
         # 1 = Unused.
         return self._chType
+
+    def change_chType(self, newVal):
+        oldVal = self.chType
+        self.chType = newVal
+        return oldVal
 
     @chType.setter
     def chType(self, newVal):
@@ -62,6 +72,11 @@ class Chapter(BasicElementNotes):
         # False: Auto-number this chapter, if applicable.
         return self._noNumber
 
+    def change_noNumber(self, newVal):
+        oldVal = self.noNumber
+        self.noNumber = newVal
+        return oldVal
+
     @noNumber.setter
     def noNumber(self, newVal):
         if newVal is not None:
@@ -76,6 +91,11 @@ class Chapter(BasicElementNotes):
         # False: This is a chapter or part.
         return self._isTrash
 
+    def change_isTrash(self, newVal):
+        oldVal = self.isTrash
+        self.isTrash = newVal
+        return oldVal
+
     @isTrash.setter
     def isTrash(self, newVal):
         if newVal is not None:
@@ -89,6 +109,11 @@ class Chapter(BasicElementNotes):
         # True: The first section is an epigraph; its title is the source.
         # False: The first section is a regular one.
         return self._hasEpigraph
+
+    def change_hasEpigraph(self, newVal):
+        oldVal = self.hasEpigraph
+        self.hasEpigraph = newVal
+        return oldVal
 
     @hasEpigraph.setter
     def hasEpigraph(self, newVal):

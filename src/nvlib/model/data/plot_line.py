@@ -27,6 +27,11 @@ class PlotLine(BasicElementNotes):
         # str: name of the plot line
         return self._shortName
 
+    def change_shortName(self, newVal):
+        oldVal = self.shortName
+        self.shortName = newVal
+        return oldVal
+
     @shortName.setter
     def shortName(self, newVal):
         if newVal is not None:
@@ -42,6 +47,11 @@ class PlotLine(BasicElementNotes):
             return self._sections[:]
         except TypeError:
             return None
+
+    def change_sections(self, newVal):
+        oldVal = self.sections
+        self.sections = newVal
+        return oldVal
 
     @sections.setter
     def sections(self, newVal):

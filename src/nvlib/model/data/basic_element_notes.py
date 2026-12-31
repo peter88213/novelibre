@@ -23,6 +23,11 @@ class BasicElementNotes(BasicElement):
     def notes(self):
         return self._notes
 
+    def change_notes(self, newVal):
+        oldVal = self.notes
+        self.notes = newVal
+        return oldVal
+
     @notes.setter
     def notes(self, newVal):
         if newVal is not None:

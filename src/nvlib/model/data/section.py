@@ -85,6 +85,11 @@ class Section(BasicElementTags):
     def sectionContent(self):
         return self._sectionContent
 
+    def change_sectionContent(self, newVal):
+        oldVal = self.sectionContent
+        self.sectionContent = newVal
+        return oldVal
+
     @sectionContent.setter
     def sectionContent(self, text):
         """Set sectionContent updating the word count."""
@@ -113,6 +118,11 @@ class Section(BasicElementTags):
         # 3 = Level 2 stage
         return self._scType
 
+    def change_scType(self, newVal):
+        oldVal = self.scType
+        self.scType = newVal
+        return oldVal
+
     @scType.setter
     def scType(self, newVal):
         if newVal is not None:
@@ -128,6 +138,11 @@ class Section(BasicElementTags):
         # 2 = reaction scene
         # 3 = other scene
         return self._scene
+
+    def change_scene(self, newVal):
+        oldVal = self.scene
+        self.scene = newVal
+        return oldVal
 
     @scene.setter
     def scene(self, newVal):
@@ -146,6 +161,11 @@ class Section(BasicElementTags):
         # 5 - Done
         return self._status
 
+    def change_status(self, newVal):
+        oldVal = self.status
+        self.status = newVal
+        return oldVal
+
     @status.setter
     def status(self, newVal):
         if newVal is not None:
@@ -162,6 +182,11 @@ class Section(BasicElementTags):
         #         and the previous one
         return self._appendToPrev
 
+    def change_appendToPrev(self, newVal):
+        oldVal = self.appendToPrev
+        self.appendToPrev = newVal
+        return oldVal
+
     @appendToPrev.setter
     def appendToPrev(self, newVal):
         if newVal is not None:
@@ -173,6 +198,11 @@ class Section(BasicElementTags):
     @property
     def goal(self):
         return self._goal
+
+    def change_goal(self, newVal):
+        oldVal = self.goal
+        self.goal = newVal
+        return oldVal
 
     @goal.setter
     def goal(self, newVal):
@@ -186,6 +216,11 @@ class Section(BasicElementTags):
     def conflict(self):
         return self._conflict
 
+    def change_conflict(self, newVal):
+        oldVal = self.conflict
+        self.conflict = newVal
+        return oldVal
+
     @conflict.setter
     def conflict(self, newVal):
         if newVal is not None:
@@ -197,6 +232,11 @@ class Section(BasicElementTags):
     @property
     def outcome(self):
         return self._outcome
+
+    def change_outcome(self, newVal):
+        oldVal = self.outcome
+        self.outcome = newVal
+        return oldVal
 
     @outcome.setter
     def outcome(self, newVal):
@@ -214,6 +254,11 @@ class Section(BasicElementTags):
         except TypeError:
             return None
 
+    def change_plotlineNotes(self, newVal):
+        oldVal = self.plotlineNotes
+        self.plotlineNotes = newVal
+        return oldVal
+
     @plotlineNotes.setter
     def plotlineNotes(self, newVal):
         if newVal is not None:
@@ -229,6 +274,11 @@ class Section(BasicElementTags):
     def date(self):
         # YYYY-MM-DD
         return self._date
+
+    def change_date(self, newVal):
+        oldVal = self.date
+        self.date = newVal
+        return oldVal
 
     @date.setter
     def date(self, newVal):
@@ -270,6 +320,11 @@ class Section(BasicElementTags):
         # hh:mm:ss
         return self._time
 
+    def change_time(self, newVal):
+        oldVal = self.time
+        self.time = newVal
+        return oldVal
+
     @time.setter
     def time(self, newVal):
         if newVal is not None:
@@ -281,6 +336,11 @@ class Section(BasicElementTags):
     @property
     def day(self):
         return self._day
+
+    def change_day(self, newVal):
+        oldVal = self.day
+        self.day = newVal
+        return oldVal
 
     @day.setter
     def day(self, newVal):
@@ -294,6 +354,11 @@ class Section(BasicElementTags):
     def lastsMinutes(self):
         return self._lastsMinutes
 
+    def change_lastsMinutes(self, newVal):
+        oldVal = self.lastsMinutes
+        self.lastsMinutes = newVal
+        return oldVal
+
     @lastsMinutes.setter
     def lastsMinutes(self, newVal):
         if newVal is not None:
@@ -305,6 +370,11 @@ class Section(BasicElementTags):
     @property
     def lastsHours(self):
         return self._lastsHours
+
+    def change_lastsHours(self, newVal):
+        oldVal = self.lastsHours
+        self.lastsHours = newVal
+        return oldVal
 
     @lastsHours.setter
     def lastsHours(self, newVal):
@@ -318,6 +388,11 @@ class Section(BasicElementTags):
     def lastsDays(self):
         return self._lastsDays
 
+    def change_lastsDays(self, newVal):
+        oldVal = self.lastsDays
+        self.lastsDays = newVal
+        return oldVal
+
     @lastsDays.setter
     def lastsDays(self, newVal):
         if newVal is not None:
@@ -329,6 +404,11 @@ class Section(BasicElementTags):
     @property
     def viewpoint(self):
         return self._viewpoint
+
+    def change_viewpoint(self, newVal):
+        oldVal = self.viewpoint
+        self.viewpoint = newVal
+        return oldVal
 
     @viewpoint.setter
     def viewpoint(self, newVal):
@@ -345,6 +425,11 @@ class Section(BasicElementTags):
             return self._characters[:]
         except TypeError:
             return None
+
+    def change_characters(self, newVal):
+        oldVal = self.characters
+        self.characters = newVal
+        return oldVal
 
     @characters.setter
     def characters(self, newVal):
@@ -364,6 +449,11 @@ class Section(BasicElementTags):
         except TypeError:
             return None
 
+    def change_locations(self, newVal):
+        oldVal = self.locations
+        self.locations = newVal
+        return oldVal
+
     @locations.setter
     def locations(self, newVal):
         if newVal is not None:
@@ -381,6 +471,11 @@ class Section(BasicElementTags):
             return self._items[:]
         except TypeError:
             return None
+
+    def change_items(self, newVal):
+        oldVal = self.items
+        self.items = newVal
+        return oldVal
 
     @items.setter
     def items(self, newVal):

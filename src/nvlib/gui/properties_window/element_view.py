@@ -232,7 +232,10 @@ class ElementView(BlankView):
             return
 
         if self.notesWindow.hasChanged:
-            self.element.notes = self.notesWindow.get_text()
+            self._ctrl.set_property(
+                self.element.change_notes,
+                self.notesWindow.get_text()
+            )
 
     def _change_property_title_and_desc(self, event=None):
         if self.element is None:
@@ -245,11 +248,17 @@ class ElementView(BlankView):
             titleStr = titleStr.strip()
         elif self.elementId != CH_ROOT:
             titleStr = self.elementId
-        self.element.title = titleStr
+        self._ctrl.set_property(
+            self.element.change_title,
+            titleStr
+        )
 
         # Description entry.
         if self._indexCard.bodyBox.hasChanged:
-            self.element.desc = self._indexCard.bodyBox.get_text()
+            self._ctrl.set_property(
+                self.element.change_desc,
+                self._indexCard.bodyBox.get_text()
+            )
 
     def _create_button_bar(self):
         # Create a button bar at the bottom.

@@ -124,6 +124,11 @@ class Novel(BasicElement):
     def authorName(self):
         return self._authorName
 
+    def change_authorName(self, newVal):
+        oldVal = self.authorName
+        self.authorName = newVal
+        return oldVal
+
     @authorName.setter
     def authorName(self, newVal):
         if newVal is not None:
@@ -136,6 +141,11 @@ class Novel(BasicElement):
     def wordTarget(self):
         return self._wordTarget
 
+    def change_wordTarget(self, newVal):
+        oldVal = self.wordTarget
+        self.wordTarget = newVal
+        return oldVal
+
     @wordTarget.setter
     def wordTarget(self, newVal):
         if newVal is not None:
@@ -147,6 +157,11 @@ class Novel(BasicElement):
     @property
     def wordCountStart(self):
         return self._wordCountStart
+
+    def change_wordCountStart(self, newVal):
+        oldVal = self.wordCountStart
+        self.wordCountStart = newVal
+        return oldVal
 
     @wordCountStart.setter
     def wordCountStart(self, newVal):
@@ -161,6 +176,11 @@ class Novel(BasicElement):
         # Language code acc. to ISO 639-1.
         return self._languageCode
 
+    def change_languageCode(self, newVal):
+        oldVal = self.languageCode
+        self.languageCode = newVal
+        return oldVal
+
     @languageCode.setter
     def languageCode(self, newVal):
         if newVal is not None:
@@ -173,6 +193,11 @@ class Novel(BasicElement):
     def countryCode(self):
         # Country code acc. to ISO 3166-2.
         return self._countryCode
+
+    def change_countryCode(self, newVal):
+        oldVal = self.countryCode
+        self.countryCode = newVal
+        return oldVal
 
     @countryCode.setter
     def countryCode(self, newVal):
@@ -188,6 +213,11 @@ class Novel(BasicElement):
         # False: Do not auto-number chapters
         return self._renumberChapters
 
+    def change_renumberChapters(self, newVal):
+        oldVal = self.renumberChapters
+        self.renumberChapters = newVal
+        return oldVal
+
     @renumberChapters.setter
     def renumberChapters(self, newVal):
         if newVal is not None:
@@ -201,6 +231,11 @@ class Novel(BasicElement):
         # True: Auto-number parts
         # False: Do not auto-number parts
         return self._renumberParts
+
+    def change_renumberParts(self, newVal):
+        oldVal = self.renumberParts
+        self.renumberParts = newVal
+        return oldVal
 
     @renumberParts.setter
     def renumberParts(self, newVal):
@@ -217,6 +252,11 @@ class Novel(BasicElement):
         # False: When auto-numbering chapters, ignore parts
         return self._renumberWithinParts
 
+    def change_renumberWithinParts(self, newVal):
+        oldVal = self.renumberWithinParts
+        self.renumberWithinParts = newVal
+        return oldVal
+
     @renumberWithinParts.setter
     def renumberWithinParts(self, newVal):
         if newVal is not None:
@@ -230,6 +270,11 @@ class Novel(BasicElement):
         # True: Use Roman chapter numbers when auto-numbering
         # False: Use Arabic chapter numbers when auto-numbering
         return self._romanChapterNumbers
+
+    def change_romanChapterNumbers(self, newVal):
+        oldVal = self.romanChapterNumbers
+        self.romanChapterNumbers = newVal
+        return oldVal
 
     @romanChapterNumbers.setter
     def romanChapterNumbers(self, newVal):
@@ -245,6 +290,11 @@ class Novel(BasicElement):
         # False: Use Arabic part numbers when auto-numbering
         return self._romanPartNumbers
 
+    def change_romanPartNumbers(self, newVal):
+        oldVal = self.romanPartNumbers
+        self.romanPartNumbers = newVal
+        return oldVal
+
     @romanPartNumbers.setter
     def romanPartNumbers(self, newVal):
         if newVal is not None:
@@ -258,6 +308,11 @@ class Novel(BasicElement):
         # True: Save daily word count log
         # False: Do not save daily word count log
         return self._saveWordCount
+
+    def change_saveWordCount(self, newVal):
+        oldVal = self.saveWordCount
+        self.saveWordCount = newVal
+        return oldVal
 
     @saveWordCount.setter
     def saveWordCount(self, newVal):
@@ -277,6 +332,11 @@ class Novel(BasicElement):
         # 5 - Done
         return self._workPhase
 
+    def change_workPhase(self, newVal):
+        oldVal = self.workPhase
+        self.workPhase = newVal
+        return oldVal
+
     @workPhase.setter
     def workPhase(self, newVal):
         if newVal is not None:
@@ -288,6 +348,11 @@ class Novel(BasicElement):
     @property
     def chapterHeadingPrefix(self):
         return self._chapterHeadingPrefix
+
+    def change_chapterHeadingPrefix(self, newVal):
+        oldVal = self.chapterHeadingPrefix
+        self.chapterHeadingPrefix = newVal
+        return oldVal
 
     @chapterHeadingPrefix.setter
     def chapterHeadingPrefix(self, newVal):
@@ -301,6 +366,11 @@ class Novel(BasicElement):
     def chapterHeadingSuffix(self):
         return self._chapterHeadingSuffix
 
+    def change_chapterHeadingSuffix(self, newVal):
+        oldVal = self.chapterHeadingSuffix
+        self.chapterHeadingSuffix = newVal
+        return oldVal
+
     @chapterHeadingSuffix.setter
     def chapterHeadingSuffix(self, newVal):
         if newVal is not None:
@@ -312,6 +382,11 @@ class Novel(BasicElement):
     @property
     def partHeadingPrefix(self):
         return self._partHeadingPrefix
+
+    def change_partHeadingPrefix(self, newVal):
+        oldVal = self.partHeadingPrefix
+        self.partHeadingPrefix = newVal
+        return oldVal
 
     @partHeadingPrefix.setter
     def partHeadingPrefix(self, newVal):
@@ -325,6 +400,11 @@ class Novel(BasicElement):
     def partHeadingSuffix(self):
         return self._partHeadingSuffix
 
+    def change_partHeadingSuffix(self, newVal):
+        oldVal = self.partHeadingSuffix
+        self.partHeadingSuffix = newVal
+        return oldVal
+
     @partHeadingSuffix.setter
     def partHeadingSuffix(self, newVal):
         if newVal is not None:
@@ -336,6 +416,11 @@ class Novel(BasicElement):
     @property
     def noSceneField1(self):
         return self._noSceneField1
+
+    def change_noSceneField1(self, newVal):
+        oldVal = self.noSceneField1
+        self.noSceneField1 = newVal
+        return oldVal
 
     @noSceneField1.setter
     def noSceneField1(self, newVal):
@@ -349,6 +434,11 @@ class Novel(BasicElement):
     def noSceneField2(self):
         return self._noSceneField2
 
+    def change_noSceneField2(self, newVal):
+        oldVal = self.noSceneField2
+        self.noSceneField2 = newVal
+        return oldVal
+
     @noSceneField2.setter
     def noSceneField2(self, newVal):
         if newVal is not None:
@@ -360,6 +450,11 @@ class Novel(BasicElement):
     @property
     def noSceneField3(self):
         return self._noSceneField3
+
+    def change_noSceneField3(self, newVal):
+        oldVal = self.noSceneField3
+        self.noSceneField3 = newVal
+        return oldVal
 
     @noSceneField3.setter
     def noSceneField3(self, newVal):
@@ -373,6 +468,11 @@ class Novel(BasicElement):
     def otherSceneField1(self):
         return self._otherSceneField1
 
+    def change_otherSceneField1(self, newVal):
+        oldVal = self.otherSceneField1
+        self.otherSceneField1 = newVal
+        return oldVal
+
     @otherSceneField1.setter
     def otherSceneField1(self, newVal):
         if newVal is not None:
@@ -384,6 +484,11 @@ class Novel(BasicElement):
     @property
     def otherSceneField2(self):
         return self._otherSceneField2
+
+    def change_otherSceneField2(self, newVal):
+        oldVal = self.otherSceneField2
+        self.otherSceneField2 = newVal
+        return oldVal
 
     @otherSceneField2.setter
     def otherSceneField2(self, newVal):
@@ -397,6 +502,11 @@ class Novel(BasicElement):
     def otherSceneField3(self):
         return self._otherSceneField3
 
+    def change_otherSceneField3(self, newVal):
+        oldVal = self.otherSceneField3
+        self.otherSceneField3 = newVal
+        return oldVal
+
     @otherSceneField3.setter
     def otherSceneField3(self, newVal):
         if newVal is not None:
@@ -408,6 +518,11 @@ class Novel(BasicElement):
     @property
     def crField1(self):
         return self._crField1
+
+    def change_crField1(self, newVal):
+        oldVal = self.crField1
+        self.crField1 = newVal
+        return oldVal
 
     @crField1.setter
     def crField1(self, newVal):
@@ -421,6 +536,11 @@ class Novel(BasicElement):
     def crField2(self):
         return self._crField2
 
+    def change_crField2(self, newVal):
+        oldVal = self.crField2
+        self.crField2 = newVal
+        return oldVal
+
     @crField2.setter
     def crField2(self, newVal):
         if newVal is not None:
@@ -432,6 +552,11 @@ class Novel(BasicElement):
     @property
     def referenceDate(self):
         return self._referenceDate
+
+    def change_referenceDate(self, newVal):
+        oldVal = self.referenceDate
+        self.referenceDate = newVal
+        return oldVal
 
     @referenceDate.setter
     def referenceDate(self, newVal):

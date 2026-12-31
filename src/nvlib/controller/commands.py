@@ -711,6 +711,12 @@ class Commands:
         if not self.check_lock():
             self.elementManager.set_level(2)
 
+    def set_property(self, change_value, newVal):
+        oldVal = change_value(newVal)
+        if newVal != oldVal:
+            # Append the command to the history
+            pass
+
     def set_scn_status_outline(self, event=None):
         if not self.check_lock():
             self.elementManager.set_completion_status(1)

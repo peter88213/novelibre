@@ -105,10 +105,16 @@ class ChapterView(ElementView):
         self._hasEpigraphVar.set(self.element.hasEpigraph)
 
     def _change_property_has_epigraph(self, event=None):
-        self.element.hasEpigraph = self._hasEpigraphVar.get()
+        self._ctrl.set_property(
+            self.element_change_hasEpigraph,
+            self._hasEpigraphVar.get()
+        )
 
     def _change_property_no_number(self, event=None):
-        self.element.noNumber = self._noNumberVar.get()
+        self._ctrl.set_property(
+            self.element_change_noNumber,
+            self._noNumberVar.get()
+        )
 
     def _create_frames(self):
         # Template method for creating the frames in the right pane.

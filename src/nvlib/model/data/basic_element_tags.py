@@ -24,6 +24,11 @@ class BasicElementTags(BasicElementNotes):
         # list of str
         return self._tags
 
+    def change_tags(self, newVal):
+        oldVal = self.tags
+        self.tags = newVal
+        return oldVal
+
     @tags.setter
     def tags(self, newVal):
         if newVal is not None:

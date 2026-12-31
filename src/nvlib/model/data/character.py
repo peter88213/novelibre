@@ -33,6 +33,11 @@ class Character(WorldElement):
     def bio(self):
         return self._bio
 
+    def change_bio(self, newVal):
+        oldVal = self.bio
+        self.bio = newVal
+        return oldVal
+
     @bio.setter
     def bio(self, newVal):
         if newVal is not None:
@@ -45,6 +50,11 @@ class Character(WorldElement):
     def goals(self):
         return self._goals
 
+    def change_goals(self, newVal):
+        oldVal = self.goals
+        self.goals = newVal
+        return oldVal
+
     @goals.setter
     def goals(self, newVal):
         if newVal is not None:
@@ -56,6 +66,11 @@ class Character(WorldElement):
     @property
     def fullName(self):
         return self._fullName
+
+    def change_fullName(self, newVal):
+        oldVal = self.fullName
+        self.fullName = newVal
+        return oldVal
 
     @fullName.setter
     def fullName(self, newVal):
@@ -71,6 +86,11 @@ class Character(WorldElement):
         # False: Minor character.
         return self._isMajor
 
+    def change_isMajor(self, newVal):
+        oldVal = self.isMajor
+        self.isMajor = newVal
+        return oldVal
+
     @isMajor.setter
     def isMajor(self, newVal):
         if newVal is not None:
@@ -83,6 +103,11 @@ class Character(WorldElement):
     def birthDate(self):
         return self._birthDate
 
+    def change_birthDate(self, newVal):
+        oldVal = self.birthDate
+        self.birthDate = newVal
+        return oldVal
+
     @birthDate.setter
     def birthDate(self, newVal):
         if newVal is not None:
@@ -94,6 +119,11 @@ class Character(WorldElement):
     @property
     def deathDate(self):
         return self._deathDate
+
+    def change_deathDate(self, newVal):
+        oldVal = self.deathDate
+        self.deathDate = newVal
+        return oldVal
 
     @deathDate.setter
     def deathDate(self, newVal):

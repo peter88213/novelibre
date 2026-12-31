@@ -49,6 +49,11 @@ class BasicElement:
     def title(self):
         return self._title
 
+    def change_title(self, newVal):
+        oldVal = self.title
+        self.title = newVal
+        return oldVal
+
     @title.setter
     def title(self, newVal):
         if newVal is not None:
@@ -61,6 +66,11 @@ class BasicElement:
     def desc(self):
         return self._desc
 
+    def change_desc(self, newVal):
+        oldVal = self.desc
+        self.desc = newVal
+        return oldVal
+
     @desc.setter
     def desc(self, newVal):
         if newVal is not None:
@@ -72,6 +82,11 @@ class BasicElement:
     @property
     def color(self):
         return self._color
+
+    def change_color(self, newVal):
+        oldVal = self.color
+        self.color = newVal
+        return oldVal
 
     @color.setter
     def color(self, newVal):
@@ -89,6 +104,11 @@ class BasicElement:
         except AttributeError:
             return None
 
+    def change_links(self, newVal):
+        oldVal = self.links
+        self.links = newVal
+        return oldVal
+
     @links.setter
     def links(self, newVal):
         if newVal is not None:
@@ -103,6 +123,11 @@ class BasicElement:
     @property
     def fields(self):
         return self._fields.copy()
+
+    def change_fields(self, newVal):
+        oldVal = self.fields
+        self.fields = newVal
+        return oldVal
 
     @fields.setter
     def fields(self, newVal):

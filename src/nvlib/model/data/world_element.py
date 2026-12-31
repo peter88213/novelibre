@@ -23,6 +23,11 @@ class WorldElement(BasicElementTags):
     def aka(self):
         return self._aka
 
+    def change_aka(self, newVal):
+        oldVal = self.aka
+        self.aka = newVal
+        return oldVal
+
     @aka.setter
     def aka(self, newVal):
         if newVal is not None:

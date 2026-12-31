@@ -25,6 +25,11 @@ class PlotPoint(BasicElementNotes):
         # str: ID of the associated section
         return self._sectionAssoc
 
+    def change_sectionAssoc(self, newVal):
+        oldVal = self.sectionAssoc
+        self.sectionAssoc = newVal
+        return oldVal
+
     @sectionAssoc.setter
     def sectionAssoc(self, newVal):
         if newVal is not None:
