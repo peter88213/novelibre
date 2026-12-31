@@ -7,6 +7,23 @@ License: GNU GPLv3 (https://www.gnu.org/licenses/gpl-3.0.en.html)
 import os
 import webbrowser
 
+from nvlib.controller.cmd.cmd_add_multiple_new_chapters import CmdAddMultipleNewChapters
+from nvlib.controller.cmd.cmd_add_multiple_new_sections import CmdAddMultipleNewSections
+from nvlib.controller.cmd.cmd_add_new_chapter import CmdAddNewChapter
+from nvlib.controller.cmd.cmd_add_new_character import CmdAddNewCharacter
+from nvlib.controller.cmd.cmd_add_new_child import CmdAddNewChild
+from nvlib.controller.cmd.cmd_add_new_element import CmdAddNewElement
+from nvlib.controller.cmd.cmd_add_new_item import CmdAddNewItem
+from nvlib.controller.cmd.cmd_add_new_location import CmdAddNewLocation
+from nvlib.controller.cmd.cmd_add_new_parent import CmdAddNewParent
+from nvlib.controller.cmd.cmd_add_new_part import CmdAddNewPart
+from nvlib.controller.cmd.cmd_add_new_plot_line import CmdAddNewPlotLine
+from nvlib.controller.cmd.cmd_add_new_plot_point import CmdAddNewPlotPoint
+from nvlib.controller.cmd.cmd_add_new_project_note import CmdAddNewProjectNote
+from nvlib.controller.cmd.cmd_add_new_section import CmdAddNewSection
+from nvlib.controller.cmd.cmd_add_new_stage import CmdAddNewStage
+from nvlib.controller.cmd.cmd_change_property import CmdChangeProperty
+from nvlib.controller.cmd.cmd_clone_section import CmdCloneSection
 from nvlib.gui.pop_up.backup_options_dialog import BackupOptionsDialog
 from nvlib.gui.pop_up.export_options_dialog import ExportOptionsDialog
 from nvlib.gui.pop_up.plugin_manager_dialog import PluginManagerDialog
@@ -15,8 +32,8 @@ from nvlib.gui.pop_up.view_options_dialog import ViewOptionsDialog
 from nvlib.novx_globals import BRF_SYNOPSIS_SUFFIX
 from nvlib.novx_globals import CHAPTERLIST_SUFFIX
 from nvlib.novx_globals import CHAPTERS_SUFFIX
-from nvlib.novx_globals import CHAPTER_PREFIX
 from nvlib.novx_globals import CHAPTER_BOARD_SUFFFIX
+from nvlib.novx_globals import CHAPTER_PREFIX
 from nvlib.novx_globals import CHARACTERS_SUFFIX
 from nvlib.novx_globals import CHARACTER_PREFIX
 from nvlib.novx_globals import CHARACTER_REPORT_SUFFIX
@@ -24,8 +41,8 @@ from nvlib.novx_globals import CHARLIST_SUFFIX
 from nvlib.novx_globals import DATA_SUFFIX
 from nvlib.novx_globals import ELEMENT_NOTES_SUFFIX
 from nvlib.novx_globals import FULL_MANUSCRIPT_SUFFIX
-from nvlib.novx_globals import GRID_SUFFIX
 from nvlib.novx_globals import GRID_REPORT_SUFFIX
+from nvlib.novx_globals import GRID_SUFFIX
 from nvlib.novx_globals import ITEMLIST_SUFFIX
 from nvlib.novx_globals import ITEMS_SUFFIX
 from nvlib.novx_globals import ITEM_PREFIX
@@ -39,9 +56,9 @@ from nvlib.novx_globals import METADATA_TEXT_SUFFIX
 from nvlib.novx_globals import PARTLIST_SUFFIX
 from nvlib.novx_globals import PARTS_SUFFIX
 from nvlib.novx_globals import PLOTLINES_SUFFIX
+from nvlib.novx_globals import PLOTLIST_SUFFIX
 from nvlib.novx_globals import PLOT_LINE_BOARD_SUFFIX
 from nvlib.novx_globals import PLOT_LINE_PREFIX
-from nvlib.novx_globals import PLOTLIST_SUFFIX
 from nvlib.novx_globals import PROJECTNOTES_REPORT_SUFFIX
 from nvlib.novx_globals import PROJECTNOTES_SUFFIX
 from nvlib.novx_globals import PROOF_SUFFIX
@@ -64,12 +81,16 @@ class Commands:
     def add_multiple_new_chapters(self, event=None):
         """Ask how many chapters are to be added, then call the controller."""
         if not self.check_lock():
-            return self.elementManager.add_multiple_new_chapters()
+            return self.cmdHistory.execute(
+                CmdAddMultipleNewChapters(self.elementManager)
+            )
 
     def add_multiple_new_sections(self, event=None):
         """Ask how many sections are to be added, then call the controller."""
         if not self.check_lock():
-            return self.elementManager.add_multiple_new_sections()
+            return self.cmdHistory.execute(
+                CmdAddMultipleNewSections(self.elementManager)
+            )
 
     def add_new_chapter(self, event=None, **kwargs):
         """Create a chapter instance and add it to the novel.
@@ -83,7 +104,9 @@ class Commands:
         Return the chapter ID, if successful.
         """
         if not self.check_lock():
-            return self.elementManager.add_new_chapter(**kwargs)
+            return self.cmdHistory.execute(
+                CmdAddNewChapter(self.elementManager, **kwargs)
+            )
 
     def add_new_character(self, event=None, **kwargs):
         """Create a character instance and add it to the novel.
@@ -97,7 +120,9 @@ class Commands:
         Return the element's ID, if successful.
         """
         if not self.check_lock():
-            return self.elementManager.add_new_character(**kwargs)
+            return self.cmdHistory.execute(
+                CmdAddNewCharacter(self.elementManager, **kwargs)
+            )
 
     def add_new_child(self, event=None):
         """Add a child element to an element.
@@ -105,7 +130,9 @@ class Commands:
         What kind of element is added, depends on the selection's prefix.
         """
         if not self.check_lock():
-            return self.elementManager.add_new_child()
+            return self.cmdHistory.execute(
+                CmdAddNewChild(self.elementManager)
+            )
 
     def add_new_element(self, event=None):
         """Create an element instance and add it to the novel.
@@ -113,7 +140,9 @@ class Commands:
         What kind of element is added, depends on the selection's prefix.
         """
         if not self.check_lock():
-            return self.elementManager.add_new_element()
+            return self.cmdHistory.execute(
+                CmdAddNewElement(self.elementManager)
+            )
 
     def add_new_item(self, event=None, **kwargs):
         """Create an item instance and add it to the novel.
@@ -125,7 +154,9 @@ class Commands:
         Return the element's ID, if successful.
         """
         if not self.check_lock():
-            return self.elementManager.add_new_item(**kwargs)
+            return self.cmdHistory.execute(
+                CmdAddNewItem(self.elementManager, **kwargs)
+            )
 
     def add_new_location(self, event=None, **kwargs):
         """Create a location instance and add it to the novel.
@@ -137,7 +168,9 @@ class Commands:
         Return the element's ID, if successful.
         """
         if not self.check_lock():
-            return self.elementManager.add_new_location(**kwargs)
+            return self.cmdHistory.execute(
+                CmdAddNewLocation(self.elementManager, **kwargs)
+            )
 
     def add_new_parent(self, event=None):
         """Add a parent element to an element.
@@ -145,7 +178,9 @@ class Commands:
         What kind of element is added, depends on the selection's prefix.
         """
         if not self.check_lock():
-            return self.elementManager.add_new_parent()
+            return self.cmdHistory.execute(
+                CmdAddNewParent(self.elementManager)
+            )
 
     def add_new_part(self, event=None, **kwargs):
         """Create a part instance and add it to the novel.
@@ -159,7 +194,9 @@ class Commands:
         Return the chapter ID, if successful.
         """
         if not self.check_lock():
-            return self.elementManager.add_new_part(**kwargs)
+            return self.cmdHistory.execute(
+                CmdAddNewPart(self.elementManager, **kwargs)
+            )
 
     def add_new_plot_line(self, event=None, **kwargs):
         """Create a plot line instance and add it to the novel.
@@ -171,7 +208,9 @@ class Commands:
         Return the plot line ID, if successful.
         """
         if not self.check_lock():
-            return self.elementManager.add_new_plot_line(**kwargs)
+            return self.cmdHistory.execute(
+                CmdAddNewPlotLine(self.elementManager, **kwargs)
+            )
 
     def add_new_plot_point(self, event=None, **kwargs):
         """Create a plot point instance and add it to the novel.
@@ -183,7 +222,9 @@ class Commands:
         Return the plot point ID, if successful.
         """
         if not self.check_lock():
-            return self.elementManager.add_new_plot_point(**kwargs)
+            return self.cmdHistory.execute(
+                CmdAddNewPlotPoint(self.elementManager, **kwargs)
+            )
 
     def add_new_project_note(self, event=None, **kwargs):
         """Create a Project note instance and add it to the novel.
@@ -195,7 +236,9 @@ class Commands:
         Return the element's ID, if successful.
         """
         if not self.check_lock():
-            return self.elementManager.add_new_project_note(**kwargs)
+            return self.cmdHistory.execute(
+                CmdAddNewProjectNote(self.elementManager, **kwargs)
+            )
 
     def add_new_section(self, event=None, **kwargs):
         """Create a section instance and add it to the novel.
@@ -216,7 +259,9 @@ class Commands:
         Return the section ID, if successful.
         """
         if not self.check_lock():
-            return self.elementManager.add_new_section(**kwargs)
+            return self.cmdHistory.execute(
+                CmdAddNewSection(self.elementManager, **kwargs)
+            )
 
     def add_new_stage(self, event=None, **kwargs):
         """Create a stage instance and add it to the novel.
@@ -230,7 +275,9 @@ class Commands:
         Return the section ID, if successful.
         """
         if not self.check_lock():
-            return self.elementManager.add_new_stage(**kwargs)
+            return self.cmdHistory.execute(
+                CmdAddNewStage(self.elementManager, **kwargs)
+            )
 
     def clone_section(self, event=None, scId=None):
         """Create a duplicate of the section scId and add it to the novel.
@@ -241,7 +288,9 @@ class Commands:
         Return the section ID, if successful.
         """
         if not self.check_lock():
-            return self.elementManager.clone_section(scId)
+            return self.cmdHistory.execute(
+                CmdCloneSection(self.elementManager, scId=scId)
+            )
 
     def close_project(self, event=None, doNotSave=False):
         """Close the current project.
@@ -250,6 +299,7 @@ class Commands:
             doNotSave: Boolean -- If True, close the current project 
                                   without saving.
         """
+        self.cmdHistory.clear()
         return self.on_close(doNotSave=doNotSave)
 
     def copy_css(self, event=None):
@@ -259,10 +309,12 @@ class Commands:
 
     def create_project(self, event=None):
         """Create a novelibre project instance."""
+        self.cmdHistory.clear()
         return self.fileManager.create_project()
 
     def cut_element(self, event=None):
         self.clipboardManager.cut_element()
+        self.cmdHistory.clear()
 
     def copy_element(self, event=None):
         self.clipboardManager.copy_element()
@@ -275,6 +327,7 @@ class Commands:
         """
         if not self.check_lock():
             self.elementManager.delete_elements(elements)
+            self.cmdHistory.clear()
         return 'break'
 
     def discard_manuscript(self, event=None):
@@ -285,8 +338,10 @@ class Commands:
         self.fileManager.discard_manuscript()
 
     def exclude_plot_line(self, event=None):
+        """Change the sections assigned to a plot line to Unused."""
         if not self.check_lock():
             self.elementManager.exclude_plot_line()
+            self.cmdHistory.clear()
 
     def export_brief_synopsis(self, event=None):
         self.fileManager.export_document(
@@ -388,14 +443,17 @@ class Commands:
     def import_character_data(self, event=None):
         if not self.check_lock():
             self.elementManager.import_elements(CHARACTER_PREFIX)
+            self.cmdHistory.clear()
 
     def import_item_data(self, event=None):
         if not self.check_lock():
             self.elementManager.import_elements(ITEM_PREFIX)
+            self.cmdHistory.clear()
 
     def import_location_data(self, event=None):
         if not self.check_lock():
             self.elementManager.import_elements(LOCATION_PREFIX)
+            self.cmdHistory.clear()
 
     def import_odf(
             self,
@@ -417,18 +475,23 @@ class Commands:
                 defaultExtension,
                 parent,
             )
+            self.cmdHistory.clear()
 
     def import_plot_lines(self, event=None):
         if not self.check_lock():
             self.elementManager.import_elements(PLOT_LINE_PREFIX)
+            self.cmdHistory.clear()
 
     def include_plot_line(self, event=None):
+        """Change the sections assigned to a plot line to Normal."""
         if not self.check_lock():
             self.elementManager.include_plot_line()
+            self.cmdHistory.clear()
 
     def insert_chapter(self, event=None):
         if not self.isLocked:
             self.elementManager.insert_chapter()
+            self.cmdHistory.clear()
         return 'break'
 
     def join_sections(self, event=None, scId0=None, scId1=None):
@@ -443,6 +506,7 @@ class Commands:
         """
         if not self.check_lock():
             self.elementManager.join_sections(scId0, scId1)
+            self.cmdHistory.clear()
 
     def move_node(self, event=None, node=None, targetNode=None):
         """Move a node to another position.
@@ -469,6 +533,7 @@ class Commands:
             return 'break'
 
         self.elementManager.move_node(node, targetNode)
+        self.cmdHistory.clear()
         return 'break'
 
     def open_backup_options(self, event=None):
@@ -558,6 +623,7 @@ class Commands:
 
     def paste_element(self, event=None):
         self.clipboardManager.paste_element()
+        self.cmdHistory.clear()
 
     def refresh_tree(self, event=None):
         """Update the project structure."""
@@ -572,16 +638,19 @@ class Commands:
         """Discard changes and reload the project."""
         if not self.isLocked:
             self.fileManager.reload_project()
+            self.cmdHistory.clear()
         return 'break'
 
     def remove_chapter_keep_sections(self, event=None):
         if not self.isLocked:
             self.elementManager.remove_chapter_keep_sections()
+            self.cmdHistory.clear()
         return 'break'
 
     def reset_color(self, event=None, prefix=None):
         if not self.isLocked:
             self.elementManager.reset_color(prefix=prefix)
+            self.cmdHistory.clear()
         return 'break'
 
     def reset_color_ch(self, event=None):
@@ -589,40 +658,47 @@ class Commands:
             self.elementManager.reset_color(
                 prefix=CHAPTER_PREFIX,
             )
+            self.cmdHistory.clear()
 
     def reset_color_cr(self, event=None):
         if not self.isLocked:
             self.elementManager.reset_color(
                 prefix=CHARACTER_PREFIX,
             )
+            self.cmdHistory.clear()
 
     def reset_color_it(self, event=None):
         if not self.isLocked:
             self.elementManager.reset_color(
                 prefix=ITEM_PREFIX,
             )
+            self.cmdHistory.clear()
 
     def reset_color_lc(self, event=None):
         if not self.isLocked:
             self.elementManager.reset_color(
                 prefix=LOCATION_PREFIX,
             )
+            self.cmdHistory.clear()
 
     def reset_color_pl(self, event=None):
         if not self.isLocked:
             self.elementManager.reset_color(
                 prefix=PLOT_LINE_PREFIX,
             )
+            self.cmdHistory.clear()
 
     def reset_color_sc(self, event=None):
         if not self.isLocked:
             self.elementManager.reset_color(
                 prefix=SECTION_PREFIX,
             )
+            self.cmdHistory.clear()
 
     def restore_backup(self, event=None):
         """Discard changes and restore the latest backup file."""
         self.fileManager.restore_backup()
+        self.cmdHistory.clear()
         return 'break'
 
     def revert_move(self, event=None):
@@ -649,10 +725,12 @@ class Commands:
     def set_chr_status_major(self, event=None):
         if not self.check_lock():
             self.elementManager.set_character_status(True)
+            self.cmdHistory.clear()
 
     def set_chr_status_minor(self, event=None):
         if not self.check_lock():
             self.elementManager.set_character_status(False)
+            self.cmdHistory.clear()
 
     def set_color(self, event=None, title='', prefix=None):
         if not self.isLocked:
@@ -660,6 +738,7 @@ class Commands:
                 title=title,
                 prefix=prefix,
             )
+            self.cmdHistory.clear()
 
     def set_color_ch(self, event=None, title=''):
         if not self.isLocked:
@@ -667,6 +746,7 @@ class Commands:
                 title=title,
                 prefix=CHAPTER_PREFIX,
             )
+            self.cmdHistory.clear()
 
     def set_color_cr(self, event=None, title=''):
         if not self.isLocked:
@@ -674,6 +754,7 @@ class Commands:
                 title=title,
                 prefix=CHARACTER_PREFIX,
             )
+            self.cmdHistory.clear()
 
     def set_color_it(self, event=None, title=''):
         if not self.isLocked:
@@ -681,6 +762,7 @@ class Commands:
                 title=title,
                 prefix=ITEM_PREFIX,
             )
+            self.cmdHistory.clear()
 
     def set_color_lc(self, event=None, title=''):
         if not self.isLocked:
@@ -688,6 +770,7 @@ class Commands:
                 title=title,
                 prefix=LOCATION_PREFIX,
             )
+            self.cmdHistory.clear()
 
     def set_color_pl(self, event=None, title=''):
         if not self.isLocked:
@@ -695,6 +778,7 @@ class Commands:
                 title=title,
                 prefix=PLOT_LINE_PREFIX,
             )
+            self.cmdHistory.clear()
 
     def set_color_sc(self, event=None, title=''):
         if not self.isLocked:
@@ -702,32 +786,38 @@ class Commands:
                 title=title,
                 prefix=SECTION_PREFIX,
             )
+            self.cmdHistory.clear()
 
     def set_level_1(self, event=None):
         if not self.check_lock():
             self.elementManager.set_level(1)
+            self.cmdHistory.clear()
 
     def set_level_2(self, event=None):
         if not self.check_lock():
             self.elementManager.set_level(2)
+            self.cmdHistory.clear()
 
     def set_property(self, change_value, newVal):
-        oldVal = change_value(newVal)
-        if newVal != oldVal:
-            # Append the command to the history
-            pass
+        if not self.check_lock():
+            return self.cmdHistory.execute(
+                CmdChangeProperty(change_value, newVal)
+            )
 
     def set_scn_status_outline(self, event=None):
         if not self.check_lock():
             self.elementManager.set_completion_status(1)
+            self.cmdHistory.clear()
 
     def set_scn_status_draft(self, event=None):
         if not self.check_lock():
             self.elementManager.set_completion_status(2)
+            self.cmdHistory.clear()
 
     def set_scn_status_1st_edit(self, event=None):
         if not self.check_lock():
             self.elementManager.set_completion_status(3)
+            self.cmdHistory.clear()
 
     def set_scn_status_2nd_edit(self, event=None):
         if not self.check_lock():
@@ -736,18 +826,22 @@ class Commands:
     def set_scn_status_done(self, event=None):
         if not self.check_lock():
             self.elementManager.set_completion_status(5)
+            self.cmdHistory.clear()
 
     def set_type_normal(self, event=None, elemIds=None):
         if not self.check_lock():
             self.elementManager.set_type(0, elemIds=elemIds)
+            self.cmdHistory.clear()
 
     def set_type_unused(self, event=None, elemIds=None):
         if not self.check_lock():
             self.elementManager.set_type(1, elemIds=elemIds)
+            self.cmdHistory.clear()
 
     def set_viewpoint(self, event=None):
         if not self.check_lock():
             self.elementManager.set_viewpoint()
+            self.cmdHistory.clear()
 
     def show_character_table(self, event=None):
         self.fileManager.show_report(CHARACTER_REPORT_SUFFIX)
@@ -788,6 +882,7 @@ class Commands:
     def split_file(self, event=None):
         if not self.check_lock():
             self.fileSplitter.split_project()
+            self.cmdHistory.clear()
 
     def toggle_lock(self, event=None):
         """Toggle the 'locked' status."""
@@ -807,5 +902,6 @@ class Commands:
             self.fileManager.import_odf(
                 sourcePath=f'{fileName}{MANUSCRIPT_SUFFIX}.odt'
             )
+            self.cmdHistory.clear()
         return 'break'
 

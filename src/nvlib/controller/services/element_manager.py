@@ -431,7 +431,7 @@ class ElementManager(ServiceBase):
         self.view_new_element(newNode)
         return newNode
 
-    def delete_elements(self, elements=None):
+    def delete_elements(self, elements=None, ask=True, trash=True):
         """Delete elements and their children.
         
         Optional arguments:
@@ -447,6 +447,10 @@ class ElementManager(ServiceBase):
             except:
                 return
 
+        if not elements or not elements[0]:
+            # depending on the command history
+            return
+
         if self._ui.tv.tree.prev(elements[0]):
             newSelection = self._ui.tv.tree.prev(elements[0])
         else:
@@ -454,7 +458,6 @@ class ElementManager(ServiceBase):
         # node to be selected if the first selected element is deleted
         selectAfterDeleting = elements[0]
         deletedChildren = []
-        ask = True
         for  elemId in elements:
             if elemId in deletedChildren:
                 continue
@@ -510,7 +513,7 @@ class ElementManager(ServiceBase):
 
             elementType, elementTitle = candidate
             if len(elements) == 1:
-                if not self._ui.ask_yes_no(
+                if ask and not self._ui.ask_yes_no(
                     message=_('Delete {}?').format(elementType),
                     detail=elementTitle,
                 ):
@@ -540,7 +543,7 @@ class ElementManager(ServiceBase):
                 deletedChildren.extend(
                     self._ui.tv.tree.get_children(elemId)
                 )
-            self._mdl.delete_element(elemId)
+            self._mdl.delete_element(elemId, trash=trash)
             if elemId == elements[0]:
                 selectAfterDeleting = newSelection
         self._ui.tv.go_to_node(selectAfterDeleting)
