@@ -15,6 +15,10 @@ class CmdChangeProperty(Cmd):
 
     def execute(self,):
         self._oldVal = self._change_value(self._newVal)
+        if self._oldVal == self._newVal:
+
+            # Prevent appending the command to the history.
+            raise RuntimeError
 
     def undo(self):
         self._change_value(self._oldVal)

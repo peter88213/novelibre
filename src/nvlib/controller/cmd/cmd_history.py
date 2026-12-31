@@ -14,18 +14,25 @@ class CmdHistory(list):
         self._ctrl = controller
 
     def execute(self, command, event=None):
-        self.append(command)
-        return command.execute()
+        try:
+            result = command.execute()
+        except:
+            result = None
+            print('nothing changed')
+        else:
+            self.append(command)
+            print('changed model')
+        return result
 
     def undo(self, event=None):
 
         if self:
             self.pop().undo()
-            print('undone')
+            print('change undone')
             if not self:
                 # All changes undone; reset the modification flag.
                 self._mdl.isModified = False
                 self._ctrl.update_status()
         else:
-            print('not undone')
+            print('nothing undone')
 
