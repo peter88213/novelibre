@@ -25,6 +25,8 @@
   If it is obvious that the bug is in a plugin, please file the issue report 
   in the repository for that plugin. Otherwise, use the *Issues* page of 
   the *novelibre* repository.
+  Before you report a bug, however, make sure that you have actually installed 
+  the latest version of *novelibre* and the plugins you're using. 
 
 - If you'd like to suggest an improvement for *novelibre* or its plugins, the 
   [novelibre "Discussions" forum](https://github.com/peter88213/novelibre/discussions)
